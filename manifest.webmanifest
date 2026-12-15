@@ -1,12 +1,12 @@
 {
-  "name": "Arsip Keluarga",
-  "short_name": "Arsip Keluarga",
-  "description": "Rapikan dokumen administrasi keluarga: KTP, KK, Akta, Ijazah, Paspor, Sertifikat.",
+  "name": "Arsiga — Arsip Keluarga",
+  "short_name": "Arsiga",
+  "description": "Dokumen penting keluarga, semua di sini: KTP, KK, Akta, Ijazah, Transkrip, Akreditasi, Paspor, SIM, STNK, BPJS, dan lainnya.",
   "start_url": "index.html",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#140f24",
-  "theme_color": "#17102a",
+  "background_color": "#17131f",
+  "theme_color": "#17131f",
   "orientation": "portrait",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }

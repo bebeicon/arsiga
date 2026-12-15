@@ -1,4 +1,4 @@
-# 📖 Panduan Pengguna — Arsip Keluarga
+# 📖 Panduan Pengguna — Arsiga (Arsip Keluarga)
 
 > Screenshot di panduan ini memakai nama keluarga Popinuts, Macha,
 > Kikik & Kokik sebagai contoh tampilan. Aplikasi aslinya **mulai dari

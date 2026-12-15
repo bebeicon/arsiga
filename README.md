@@ -2,9 +2,11 @@
 
 <img src="icon.svg" alt="Ikon Arsip Keluarga" width="96">
 
-# 🗂️ Arsip Keluarga
+# 🗂️ Arsiga
 
-### Semua dokumen penting keluarga, rapi dalam satu tempat — dari KTP sampai STNK, tidak ada yang terlewat masa berlakunya.
+### Arsip Keluarga — Dokumen penting keluarga, semua di sini
+
+Dari KTP sampai STNK, semua dokumen penting keluarga tercatat rapi di satu tempat dan tidak ada yang terlewat masa berlakunya.
 
 [![Versi Terbaru](https://img.shields.io/github/v/release/bebeicon/arsipkeluarga?style=for-the-badge&color=8b5cf6)](https://github.com/bebeicon/arsipkeluarga/releases/latest)
 [![Android APK](https://img.shields.io/badge/Android-APK%20Release-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/bebeicon/arsipkeluarga/releases/latest)
