@@ -8,7 +8,7 @@
 <title>Arsiga — Arsip Keluarga</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -34,7 +34,7 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
   body{
-    font-family:'Plus Jakarta Sans','Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-family:'Roboto Condensed','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     background:
       radial-gradient(700px 400px at 15% 0%, rgba(var(--accent-rgb),.16), transparent 60%),
       radial-gradient(700px 400px at 90% 100%, rgba(var(--accent-dark-rgb),.10), transparent 60%),
@@ -63,7 +63,8 @@
   }
 
   /* ===== Header ===== */
-  .topbar{display:flex;align-items:center;gap:12px;padding:4px 2px 16px}
+  .topbar{display:flex;align-items:center;gap:12px;padding:4px 2px 16px;flex-wrap:wrap}
+  .topbar .home-stats{flex:1 1 100%;margin:10px 0 0}
   .logo{
     width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;font-size:24px;overflow:hidden;padding:0;
     background:linear-gradient(135deg,var(--accent),var(--accent-dark));box-shadow:0 8px 20px rgba(var(--accent-rgb),.35);
@@ -87,16 +88,25 @@
   .banner .close{position:absolute;top:6px;right:8px;color:var(--muted);opacity:.7;font-size:15px;padding:4px}
 
   /* ===== Stats ===== */
-  .stats{
-    position:relative;overflow:hidden;border-radius:18px;padding:18px;margin-bottom:22px;
-    background:linear-gradient(120deg,rgba(var(--accent-rgb),.22),rgba(var(--accent-dark-rgb),.14));
-    border:1px solid var(--border);
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .stat-card{
+    background:linear-gradient(145deg,rgba(var(--accent-rgb),.17),rgba(var(--accent-dark-rgb),.10));
+    border:1px solid var(--border);border-radius:16px;padding:14px 16px;
   }
-  .stats .label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);position:relative;z-index:1}
-  .stats .total{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--accent2);position:relative;z-index:1}
-  .stats-row{display:flex;gap:26px;margin-top:10px;position:relative;z-index:1}
-  .stats-row .num{font-size:20px;font-weight:800;color:var(--text)}
-  .stats-row .cap{font-size:12px;color:var(--muted)}
+  .stat-num{
+    font-family:'Google Sans','Product Sans','Plus Jakarta Sans',sans-serif;
+    font-size:30px;font-weight:800;letter-spacing:-.01em;line-height:1.05;color:var(--accent2);
+  }
+  .stat-cap{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+  .stat-alert{
+    border:1.5px solid #fb7185;
+    animation:statGlow 1.6s ease-in-out infinite;
+  }
+  .stat-alert .stat-num{color:#fb7185}
+  @keyframes statGlow{
+    0%,100%{box-shadow:0 0 0 1px rgba(251,113,133,.30),0 0 10px rgba(251,113,133,.35)}
+    50%{box-shadow:0 0 0 2px rgba(251,113,133,.55),0 0 22px rgba(251,113,133,.65)}
+  }
 
   /* ===== Section titles ===== */
   .sec-title{font-size:15px;font-weight:750;letter-spacing:.015em;margin:6px 2px 12px;display:flex;align-items:center;gap:8px}
@@ -474,10 +484,70 @@
     #expiringList .doc-card:nth-child(3),#recentList .doc-card:nth-child(3){display:none}
     #view-beranda .thumb{width:38px;height:38px;flex-basis:38px}
   }
+
+  /* ===== Layout beranda desktop: menu atas, kategori kiri, status kanan ===== */
+  @media(min-width:768px){
+    .banner{flex:0 0 auto;margin:0 0 10px}
+    .sidenav{
+      position:static;width:auto;flex:none;height:auto;top:auto;
+      flex-direction:row;align-items:center;gap:8px;
+      padding:10px 12px;margin-bottom:14px;border-radius:16px;
+    }
+    .side-brand,.side-label,.side-foot{display:none}
+    .sidenavbtn{width:auto;padding:9px 16px;border-radius:999px}
+    .sidenavbtn .ic{font-size:16px;width:auto;flex:none}
+    .side-add{margin:0 0 0 auto;width:auto}
+    #view-beranda.active{
+      display:grid;align-content:start;overflow:hidden;
+      grid-template-columns:minmax(340px,1fr) minmax(360px,1.05fr);
+      grid-template-rows:auto auto 1fr;
+      grid-template-areas:"cattitle status" "categories status";
+      column-gap:22px;row-gap:12px;
+    }
+    .home-cat-title{grid-area:cattitle}
+    #view-beranda .cat-grid{grid-area:categories;grid-template-columns:repeat(5,1fr);margin:0}
+    .topbar .home-stats{flex:0 1 auto;display:grid;grid-template-columns:repeat(4,minmax(88px,auto));gap:8px;margin:0 0 0 auto}
+    .topbar .home-stats .stat-card{padding:8px 12px;border-radius:13px}
+    .topbar .home-stats .stat-num{font-size:21px}
+    .topbar .home-stats .stat-cap{font-size:10.5px;margin-top:2px}
+    .topbar .avatar-head{margin-left:10px}
+    .home-lower{grid-area:status;display:flex;flex-direction:column;gap:16px;min-height:0}
+    #view-beranda .cat{padding:9px 4px 8px}
+    #view-beranda .cat .icon{width:36px;height:36px;font-size:18px}
+    #view-beranda .cat .name{font-size:11px}
+    #view-beranda .cat .count{font-size:10px}
+    #view-beranda .stat-card{padding:11px 14px}
+    #view-beranda .stat-num{font-size:26px}
+  }
 </style>
 </head>
 <body>
 <div class="shell">
+
+
+  <div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="topbar">
+    <div class="logo"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a1e6"/><stop offset="1" stop-color="#7c66c2"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(#lg)"/><rect x="150" y="118" width="212" height="70" rx="12" fill="#ece7fb" transform="rotate(-6 256 150)"/><rect x="112" y="142" width="116" height="48" rx="18" fill="#ffffff"/><rect x="112" y="172" width="288" height="200" rx="28" fill="#ffffff"/><path d="M206 300 L256 258 L306 300 V340 Q306 352 294 352 H218 Q206 352 206 340 Z" fill="#8f7cc9"/><rect x="244" y="302" width="24" height="50" rx="6" fill="#ffffff"/></svg></div>
+    <div>
+      <h1 id="appNameTitle">Arsiga</h1>
+      <p><span class="folder">📁</span><span id="appSubtitle">Dokumen penting keluarga, semua di sini</span></p>
+    </div>
+    <div class="stats home-stats">
+      <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-cap">Total dokumen tersimpan</div></div>
+      <div class="stat-card"><div class="stat-num" id="statMembers">0</div><div class="stat-cap">anggota keluarga</div></div>
+      <div class="stat-card"><div class="stat-num" id="statPages">0</div><div class="stat-cap">total halaman dokumen</div></div>
+      <div class="stat-card stat-alert"><div class="stat-num" id="statRenew">0</div><div class="stat-cap">perlu diperbarui</div></div>
+    </div>
+    <div class="avatar-head" id="headAvatar">P</div>
+  </header>
+
+    <div class="banner" id="demoBanner">
+      <span class="warn">⚠️</span>
+      <div><b>Penyimpanan lokal</b> — data &amp; file disimpan di browser/perangkat ini. <span class="banner-extra">Hubungkan Google Drive (menu Keluarga, khusus Ayah &amp; Ibu) agar tersimpan di cloud keluarga.</span></div>
+      <button class="close" onclick="dismissBanner()" aria-label="Tutup">✕</button>
+    </div>
 
   <!-- ===== SIDEBAR (desktop saja) ===== -->
   <aside class="sidenav" aria-label="Navigasi utama">
@@ -500,38 +570,13 @@
     </div>
   </aside>
 
-  <div class="app">
-
-  <!-- ===== HEADER ===== -->
-  <header class="topbar">
-    <div class="logo"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a1e6"/><stop offset="1" stop-color="#7c66c2"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(#lg)"/><rect x="150" y="118" width="212" height="70" rx="12" fill="#ece7fb" transform="rotate(-6 256 150)"/><rect x="112" y="142" width="116" height="48" rx="18" fill="#ffffff"/><rect x="112" y="172" width="288" height="200" rx="28" fill="#ffffff"/><path d="M206 300 L256 258 L306 300 V340 Q306 352 294 352 H218 Q206 352 206 340 Z" fill="#8f7cc9"/><rect x="244" y="302" width="24" height="50" rx="6" fill="#ffffff"/></svg></div>
-    <div>
-      <h1 id="appNameTitle">Arsiga</h1>
-      <p><span class="folder">📁</span><span id="appSubtitle">Dokumen penting keluarga, semua di sini</span></p>
-    </div>
-    <div class="avatar-head" id="headAvatar">P</div>
-  </header>
 
   <!-- ===== BERANDA ===== -->
   <section class="view active" id="view-beranda">
-    <div class="banner" id="demoBanner">
-      <span class="warn">⚠️</span>
-      <div><b>Penyimpanan lokal</b> — data &amp; file disimpan di browser/perangkat ini. <span class="banner-extra">Hubungkan Google Drive (menu Keluarga, khusus Ayah &amp; Ibu) agar tersimpan di cloud keluarga.</span></div>
-      <button class="close" onclick="dismissBanner()" aria-label="Tutup">✕</button>
-    </div>
 
-    <div class="stats">
-      <div class="label">Total dokumen tersimpan</div>
-      <div class="total" id="statTotal">0</div>
-      <div class="stats-row">
-        <div><div class="num" id="statMembers">0</div><div class="cap">anggota</div></div>
-        <div><div class="num" id="statPages">0</div><div class="cap">halaman</div></div>
-        <div><div class="num" id="statRenew">0</div><div class="cap">perlu diperbarui</div></div>
-      </div>
-    </div>
-
-    <h2 class="sec-title">Kategori</h2>
+    <h2 class="sec-title home-cat-title">Kategori</h2>
     <div class="cat-grid" id="catGrid"></div>
+
 
     <div class="home-lower">
       <div class="home-col">

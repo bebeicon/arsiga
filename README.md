@@ -40,7 +40,7 @@ Dokumen keluarga tersebar di mana-mana — KTP di dompet, KK di map, ijazah di l
 | 🎨 **Tema warna fleksibel** | 6 palet lembut (Lilac Soft, Rose, Ocean, Mint, Peach, Slate) + warna bebas pilihanmu |
 | ☁️ **Google Drive khusus Ayah & Ibu** | Hanya kepala keluarga & istri yang bisa menghubungkan Drive — anak-anak tidak diberi opsi itu |
 | 🔐 **Login & pendaftaran kepala keluarga** | Gerbang masuk Google + konfirmasi “Apakah Anda kepala keluarga?” sebelum bisa mendaftar |
-| 📱 **Web + Android (APK)** | Dipakai di browser desktop (tampilan horizontal tanpa scroll di beranda) maupun HP via APK |
+| 📱 **Web + Android (APK)** | Beranda desktop dua kolom yang simpel (kategori & kartu statistik di kiri, status dokumen di kanan), menu di atas, maupun HP via APK |
 
 ## 📸 Tampilan Aplikasi
 
@@ -51,18 +51,6 @@ Dokumen keluarga tersebar di mana-mana — KTP di dompet, KK di map, ijazah di l
 ![Form tambah dokumen](docs/screenshots/04-form-tambah-dokumen.png)
 
 > Screenshot memakai nama keluarga Popinuts, Macha, Kikik & Kokik sebagai contoh tampilan — aplikasi aslinya mulai dari kosong. Screenshot lainnya (daftar, halaman keluarga, detail dokumen) ada di folder [`docs/screenshots/`](docs/screenshots/).
-
-### 🔤 Pilihan font — contoh langsung
-
-Aplikasi memakai **Plus Jakarta Sans** (rekomendasi #1 — font karya anak bangsa untuk konteks Indonesia: bersih, modern, dan nyaman dibaca di layar kecil). Dua alternatif yang dipertimbangkan, ditampilkan dengan teks yang sama persis:
-
-![Contoh 3 font: Plus Jakarta Sans, Inter, Manrope](docs/screenshots/07-contoh-font.png)
-
-| # | Font | Karakter | Catatan |
-|---|---|---|---|
-| 1 | **Plus Jakarta Sans** ✅ dipakai | Hangat, modern, khas Indonesia | Pilihan utama aplikasi |
-| 2 | Inter | Sangat bersih & netral (standar UI global) | Alternatif bila ingin kesan paling minimalis |
-| 3 | Manrope | Geometris, ramah, elegan | Alternatif bila ingin kesan lebih bulat/modern |
 
 Latar aplikasi memakai corak **garis motif diagonal yang sangat tipis** (terinspirasi anyaman/kawung) — cukup terasa sebagai tekstur Indonesia, tetapi sengaja dibuat redup agar tidak menonjol dan tetap nyaman di mata.
 
