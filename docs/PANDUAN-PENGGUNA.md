@@ -1,7 +1,7 @@
 # 📖 Panduan Pengguna — Arsip Keluarga
 
-> Screenshot di panduan ini memakai nama keluarga Popinuts, Macha, Byno,
-> Nina, Kikik & Kokik sebagai contoh tampilan. Aplikasi aslinya **mulai dari
+> Screenshot di panduan ini memakai nama keluarga Popinuts, Macha,
+> Kikik & Kokik sebagai contoh tampilan. Aplikasi aslinya **mulai dari
 > kosong** — kamu mengisi keluarga dan dokumenmu sendiri lewat langkah di bawah.
 
 ## 1. Aplikasi ini untuk apa?
