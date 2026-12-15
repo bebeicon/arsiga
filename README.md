@@ -39,6 +39,17 @@ Panduan lengkap dengan screenshot tiap langkah ada di
    anggota berperan Ayah/Ibu (menu Keluarga), dan export cadangan JSON
    berkala lewat menu *Atur*.
 
+## 📱 Unduh APK Android
+
+APK Android (debug-signed, untuk pasang langsung di HP) tersedia di halaman
+**Releases** GitHub repository ini:
+
+👉 **https://github.com/bebeicon/arsipkeluarga/releases/latest**
+
+Unduh `ArsipKeluarga.apk` dari aset rilis terbaru, salin ke HP, ketuk untuk
+memasang (izinkan *install from unknown source* bila diminta). Detail
+proyek Android & cara build ulang ada di [`apk-android/`](apk-android/README-APK.md).
+
 ## Versi statis (folder ini)
 
 `index.html` adalah aplikasi satu file — cukup dibuka di browser apa pun,
