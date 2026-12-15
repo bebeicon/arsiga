@@ -46,7 +46,7 @@ APK Android (debug-signed, untuk pasang langsung di HP) tersedia di halaman
 
 👉 **https://github.com/bebeicon/arsipkeluarga/releases/latest**
 
-Unduh `ArsipKeluarga-v1.1.1.apk` dari aset rilis terbaru, salin ke HP, ketuk
+Unduh `ArsipKeluarga-v1.1.0.apk` dari aset rilis terbaru, salin ke HP, ketuk
 untuk memasang (izinkan *install from unknown source* bila diminta). Detail
 proyek Android & cara build ulang ada di [`apk-android/`](apk-android/README-APK.md).
 
