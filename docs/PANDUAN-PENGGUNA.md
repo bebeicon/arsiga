@@ -167,6 +167,10 @@ melihat dokumen-dokumen miliknya saja.
 ### G. Cadangan & pengaturan (menu Atur)
 
 - **👤 Akun Saya** — melihat akun yang sedang masuk dan tombol Keluar.
+- **🎨 Tema Warna** — memilih palet aplikasi: 6 preset lembut (Lilac Soft,
+  Rose Soft, Ocean Soft, Mint Soft, Peach Soft, Slate) atau **warna bebas**
+  lewat pemilih warna — latar, kartu, dan aksen dibuatkan otomatis dari
+  warna pilihanmu. Perubahan langsung tampil dan tersimpan.
 - **Profil Arsip** — mengganti nama aplikasi & subjudul yang tampil di atas.
 - **☁️ Google Drive** — status koneksi Ayah/Ibu + kolom Client ID.
 - **💾 Cadangan Data** — **Export** untuk mengunduh seluruh data (anggota,

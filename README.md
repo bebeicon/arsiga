@@ -93,6 +93,10 @@ python -m http.server 8000
   Client ID di menu Atur) untuk tombol Google asli. Sesi tersimpan per
   perangkat/browser; keluar lewat **Atur → Akun Saya → Keluar**.
 
+- **Tema warna fleksibel** (menu *Atur → 🎨 Tema Warna*) — 6 palet lembut
+  siap pakai (Lilac Soft sebagai bawaan, Rose, Ocean, Mint, Peach, Slate)
+  plus **warna bebas**: geser pemilih warna dan seluruh palet (latar, kartu,
+  aksen) dihitung otomatis. Pilihan tersimpan dan langsung diterapkan.
 - **Beranda** — total dokumen, anggota, halaman, & yang perlu diperbarui;
   grid 8 kategori; pengingat “segera kedaluwarsa”; dokumen terbaru.
   Di desktop Beranda pas satu layar tanpa scroll vertikal.
