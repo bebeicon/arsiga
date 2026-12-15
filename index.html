@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17102a">
+<meta name="robots" content="noindex">
+<title>Arsip Keluarga</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:radial-gradient(700px 400px at 50% 0%, rgba(139,92,246,.20), transparent 60%), #0d0918;
+    color:#f5f0ff;min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center;
+  }
+  .card{max-width:420px}
+  .logo{
+    width:76px;height:76px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;font-size:38px;
+    background:linear-gradient(135deg,#c4b5fd,#7c3aed);box-shadow:0 16px 34px rgba(139,92,246,.35);
+  }
+  h1{font-size:22px;font-weight:900;margin-bottom:8px}
+  p{font-size:14px;color:#a99ecf;line-height:1.65}
+  .spin{
+    width:34px;height:34px;margin:22px auto 0;border-radius:50%;
+    border:3px solid rgba(196,181,253,.25);border-top-color:#c4b5fd;animation:sp 0.9s linear infinite;
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+  a{color:#c4b5fd;font-weight:750;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .warn{color:#facc15}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🗂️</div>
+    <h1>Arsip Keluarga</h1>
+    <p id="msg">Membuka aplikasi…</p>
+    <div class="spin" id="spin"></div>
+    <p style="margin-top:18px;font-size:13px">Tidak dialihkan? <a id="fallback" href="#">Buka di sini</a></p>
+  </div>
+
+<script>
+  /* ============================================================
+     PENTING — GANTI URL BERIKUT INI:
+     Tempel URL Web App Google Apps Script kamu (yang berakhiran /exec)
+     di antara tanda kutip GAS_URL di bawah ini.
+     Contoh:
+       var GAS_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
+     ============================================================ */
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbyFhtZdKB0Z7JwIxXM5ld9fOFYWheZIfm0P8UTXJTR59u704XNw5z-M4kOUETDiJf2v/exec';
+
+  (function () {
+    var msg = document.getElementById('msg');
+    var spin = document.getElementById('spin');
+    var fallback = document.getElementById('fallback');
+
+    if (GAS_URL.indexOf('GANTI_DENGAN') !== -1) {
+      spin.style.display = 'none';
+      fallback.style.display = 'none';
+      msg.innerHTML = '<span class="warn">⚠️ URL tujuan belum diisi.</span><br>' +
+        'Edit file ini lalu ganti nilai <b>GAS_URL</b> dengan URL Web App ' +
+        'Google Apps Script kamu (yang berakhiran <b>/exec</b>).';
+      return;
+    }
+
+    var target = GAS_URL + window.location.search + window.location.hash;
+    fallback.href = target;
+    setTimeout(function () { window.location.replace(target); }, 600);
+  })();
+</script>
+</body>
+</html>
