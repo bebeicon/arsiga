@@ -368,7 +368,7 @@
     .sec-title{font-size:19px;margin-bottom:15px}
 
     /* Kategori: 8 sejajar dalam satu baris */
-    .cat-grid{grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:28px}
+    .cat-grid{grid-template-columns:repeat(7,1fr);gap:14px;margin-bottom:28px}
     .cat{padding:20px 8px 15px;border-radius:18px}
     .cat:hover{border-color:var(--accent);transform:translateY(-3px)}
     .cat .name{font-size:13px}
@@ -431,7 +431,7 @@
     #view-beranda .stats{flex:0 0 auto;margin-bottom:0;padding:16px 26px}
     #view-beranda .stats .total{font-size:54px}
     #view-beranda .sec-title{flex:0 0 auto;margin:0}
-    #view-beranda .cat-grid{flex:0 0 auto;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:0}
+    #view-beranda .cat-grid{flex:0 0 auto;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:0}
     #view-beranda .cat{padding:11px 4px 9px;gap:3px}
     #view-beranda .cat .icon{font-size:23px;height:28px}
     #view-beranda .cat .name{font-size:11px}
@@ -835,6 +835,8 @@ const CATS = [
   {id:'kk',         label:'Kartu Keluarga', icon:'👨‍👩‍👧‍👦'},
   {id:'akta',       label:'Akta',           icon:'📜'},
   {id:'ijazah',     label:'Ijazah',         icon:'🎓'},
+  {id:'transkrip',  label:'Transkrip',      icon:'🧾'},
+  {id:'akreditasi', label:'Akreditasi',     icon:'🏛️'},
   {id:'piagam',     label:'Piagam',         icon:'🏅'},
   {id:'sertifikat', label:'Sertifikat',     icon:'📄'},
   {id:'paspor',     label:'Paspor',         icon:'🛂'},
@@ -849,6 +851,8 @@ const CAT_SCHEMAS = {
   kk:         { nomorLabel:'No. KK', expiry:'none', fields:[ {key:'tanggalCetak', label:'Tanggal Cetak', type:'date'} ] },
   akta:       { nomorLabel:'No. Akta', expiry:'none', fields:[ {key:'jenisAkta', label:'Jenis Akta', type:'select', options:['Akta Kelahiran','Akta Nikah','Akta Cerai','Akta Kematian','Lainnya']}, {key:'penerbit', label:'Penerbit', type:'text', placeholder:'cth: Dukcapil / KUA'} ] },
   ijazah:     { nomorLabel:'No. Ijazah', expiry:'none', fields:[ {key:'jenjang', label:'Jenjang', type:'select', options:['SD','SMP','SMA','D3','S1','S2','S3','Lainnya']}, {key:'institusi', label:'Institusi / Sekolah / Universitas', type:'text'}, {key:'jurusan', label:'Jurusan', type:'text'}, {key:'tahunLulus', label:'Tahun Lulus', type:'number', placeholder:'cth: 2012'} ] },
+  transkrip:  { nomorLabel:'Nomor Transkrip', expiry:'none', fields:[ {key:'linkIjazah', label:'Transkrip untuk Ijazah', type:'ijazahLink'} ] },
+  akreditasi: { nomorLabel:'Nomor Sertifikat Akreditasi', expiry:'optional', expiryHint:'Akreditasi umumnya berlaku 5 tahun — isi tanggal kedaluwarsanya bila ada.', fields:[ {key:'jenisAkreditasi', label:'Jenis Akreditasi', type:'select', options:['Akreditasi Program Studi','Akreditasi Perguruan Tinggi']}, {key:'linkIjazah', label:'Akreditasi untuk Ijazah', type:'ijazahLink'}, {key:'lembagaAkreditasi', label:'Lembaga Akreditasi', type:'text', placeholder:'cth: BAN-PT / LAM ...'} ] },
   piagam:     { nomorLabel:'Nomor Piagam (opsional)', expiry:'none', fields:[ {key:'namaLomba', label:'Nama Lomba / Acara', type:'text'}, {key:'penyelenggara', label:'Penyelenggara', type:'text'}, {key:'tahun', label:'Tahun', type:'number'} ] },
   sertifikat: { nomorLabel:'Nomor Sertifikat', expiry:'optional', expiryHint:'Sebagian sertifikat bertenggat (mis. TOEFL) — isi bila ada.', fields:[ {key:'lembaga', label:'Lembaga Penerbit', type:'text'} ] },
   paspor:     { nomorLabel:'No. Paspor', expiry:'required', expiryHint:'Umumnya berlaku 5 atau 10 tahun — isi tanggal kedaluwarsa yang tertera di paspor.', fields:[ {key:'kantorImigrasi', label:'Kantor Imigrasi Penerbit', type:'text'} ] },
@@ -1050,7 +1054,7 @@ function filteredDocs(){
     if(filterMember !== 'semua' && d.pemilikId !== filterMember) return false;
     if(q){
       const mem = memberById(d.pemilikId);
-      const hay = (d.judul + ' ' + (d.nomor||'') + ' ' + (d.keterangan||'') + ' ' + catById(d.kategori).label + ' ' + (mem ? mem.nama : '') + ' ' + Object.values(d.extra || {}).join(' ') + ' ' + (d.kedaluwarsaPajak || '') + ' ' + (d.kedaluwarsaKaleng || '')).toLowerCase();
+      const hay = (d.judul + ' ' + (d.nomor||'') + ' ' + (d.keterangan||'') + ' ' + catById(d.kategori).label + ' ' + (mem ? mem.nama : '') + ' ' + Object.values(d.extra || {}).join(' ') + ' ' + (d.extra && d.extra.linkIjazah ? ((state.docs.find(x => x.id === d.extra.linkIjazah) || {}).judul || '') : '') + ' ' + (d.kedaluwarsaPajak || '') + ' ' + (d.kedaluwarsaKaleng || '')).toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
@@ -1120,6 +1124,12 @@ function renderExtraFields(catId, extra){
     let input = '';
     if(f.type === 'select'){
       input = '<select id="extra_' + f.key + '">' + f.options.map(o => '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+    }else if(f.type === 'ijazahLink'){
+      const ijazahs = state.docs.filter(d => d.kategori === 'ijazah');
+      const opts = ijazahs.length
+        ? ijazahs.map(d => '<option value="' + d.id + '"' + (d.id === val ? ' selected' : '') + '>' + esc(d.judul) + '</option>').join('')
+        : '<option value="">Belum ada ijazah — tambahkan kategori Ijazah dulu</option>';
+      input = '<select id="extra_' + f.key + '">' + opts + '</select>';
     }else{
       input = '<input id="extra_' + f.key + '" type="' + f.type + '" value="' + esc(val) + '" placeholder="' + esc(f.placeholder || '') + '">';
     }
@@ -1259,7 +1269,11 @@ function openDetail(id){
   const extraRows = (catSchema(d.kategori).fields || []).map(f => {
     const v = d.extra ? d.extra[f.key] : '';
     if(v === undefined || v === '') return '';
-    const shown = f.type === 'date' ? fmtDate(v) : String(v);
+    let shown = f.type === 'date' ? fmtDate(v) : String(v);
+    if(f.key === 'linkIjazah'){
+      const linked = state.docs.find(x => x.id === v);
+      shown = linked ? linked.judul : '(ijazah tidak ditemukan)';
+    }
     return '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v">' + esc(shown) + '</span></div>';
   }).join('');
   $('detailContent').innerHTML =
@@ -1323,7 +1337,7 @@ function downloadDocument(id){
       'Pajak Tahunan  : ' + (d.kedaluwarsaPajak ? fmtDate(d.kedaluwarsaPajak) : '-'),
       'Ganti Kaleng   : ' + (d.kedaluwarsaKaleng ? fmtDate(d.kedaluwarsaKaleng) : '-'),
     ] : []),
-    ...(catSchema(d.kategori).fields || []).filter(f => d.extra && d.extra[f.key]).map(f => f.label + ' : ' + (f.type === 'date' ? fmtDate(d.extra[f.key]) : d.extra[f.key])),
+    ...(catSchema(d.kategori).fields || []).filter(f => d.extra && d.extra[f.key]).map(f => f.label + ' : ' + (f.key === 'linkIjazah' ? (((state.docs.find(x => x.id === d.extra[f.key]) || {}).judul) || d.extra[f.key]) : (f.type === 'date' ? fmtDate(d.extra[f.key]) : d.extra[f.key]))),
     'Jumlah halaman : ' + (d.halaman || 1),
     'Nama file      : ' + (d.fileName || '(belum ada file)'),
     'Keterangan     : ' + (d.keterangan || '-'),

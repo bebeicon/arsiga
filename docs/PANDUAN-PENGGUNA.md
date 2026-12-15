@@ -126,13 +126,13 @@ melihat dokumen-dokumen miliknya saja.
    | Kolom | Cara mengisi |
    |---|---|
    | **Judul dokumen \*** | Pola yang sama untuk semua: `Kategori – Nama Anggota`, contoh: `KTP – Popinuts`, `Paspor – Macha`. Judul rapi = mudah dicari. |
-   | **Kategori** | Pilih yang cocok: KTP, Kartu Keluarga (KK), Akta, Ijazah, Piagam, Sertifikat, Paspor, SIM, STNK, BPJS, Lainnya. Field di bawahnya langsung berubah mengikuti kategori yang dipilih. |
+   | **Kategori** | Pilih yang cocok: KTP, Kartu Keluarga (KK), Akta, Ijazah, Transkrip, Akreditasi, Piagam, Sertifikat, Paspor, SIM, STNK, BPJS, Lainnya. Field di bawahnya langsung berubah mengikuti kategori yang dipilih. |
    | **Pemilik** | Pilih anggota pemilik dokumen ini. Muncul catatan biru bila pemilik (Ayah/Ibu) sudah terhubung ke Google Drive. |
    | **Nomor dokumen** | Labelnya mengikuti kategori: **NIK** (KTP), **No. KK**, **No. Akta**, **No. Ijazah**, **No. Paspor**, **No. SIM**, **No. STNK**, **No. Kartu BPJS**. Boleh dikosongkan. |
-   | **Field khusus kategori** | Muncul otomatis di bawah kolom tanggal, contoh: Tanggal Lahir (KTP) • Tanggal Cetak (KK) • Jenis Akta + Penerbit • Jenjang/Institusi/Jurusan/Tahun Lulus (Ijazah) • Nama Lomba/Penyelenggara/Tahun (Piagam) • Lembaga (Sertifikat) • Kantor Imigrasi (Paspor) • Golongan A/B/C (SIM) • No. Polisi + Merk/Tipe (STNK) • Jenis + Faskes Tk.1 (BPJS). |
+   | **Field khusus kategori** | Muncul otomatis di bawah kolom tanggal, contoh: Tanggal Lahir (KTP) • Tanggal Cetak (KK) • Jenis Akta + Penerbit • Jenjang/Institusi/Jurusan/Tahun Lulus (Ijazah) • **Transkrip untuk Ijazah** (pilihan dari ijazah yang sudah tersimpan) • **Jenis Akreditasi (Program Studi/Perguruan Tinggi) + Akreditasi untuk Ijazah + Lembaga** (Akreditasi) • Nama Lomba/Penyelenggara/Tahun (Piagam) • Lembaga (Sertifikat) • Kantor Imigrasi (Paspor) • Golongan A/B/C (SIM) • No. Polisi + Merk/Tipe (STNK) • Jenis + Faskes Tk.1 (BPJS). |
    | **Jumlah halaman** | Berapa halaman isi dokumen itu (mis. ijazah + transkrip = 2). Dipakai untuk statistik total halaman. |
    | **Tanggal terbit** | Lihat di dokumennya. |
-   | **Kedaluwarsa** | Aturan per kategori: **Paspor & SIM wajib diisi** (Paspor umumnya 5/10 thn, SIM 5 thn) • **Sertifikat & Lainnya opsional** (isi bila bertenggat) • **KTP/KK/Akta/Ijazah/Piagam/BPJS tanpa kedaluwarsa** — kolomnya disembunyikan. **STNK memakai dua kolom terpisah** (lihat catatan di bawah). |
+   | **Kedaluwarsa** | Aturan per kategori: **Paspor & SIM wajib diisi** (Paspor umumnya 5/10 thn, SIM 5 thn) • **Sertifikat, Akreditasi & Lainnya opsional** (isi bila bertenggat; akreditasi umumnya 5 thn) • **KTP/KK/Akta/Ijazah/Transkrip/Piagam/BPJS tanpa kedaluwarsa** — kolomnya disembunyikan. **STNK memakai dua kolom terpisah** (lihat catatan di bawah). |
    | **Keterangan** | Catatan bebas: di mana asli disimpan, untuk apa, status perpanjangan, dsb. |
    | **File dokumen** | Lampirkan hasil pindai/foto dokumennya (JPG/PNG/PDF). Tips: pindai dengan mode **Dokumen** di Google Drive/Google Lens agar tidak buram dan miring. |
 
