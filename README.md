@@ -1,14 +1,44 @@
+<div align="center">
+
 # 🗂️ Arsip Keluarga
 
-Aplikasi arsip dokumen administrasi keluarga (KTP, KK, Akta, Ijazah, Transkrip,
-Akreditasi, Piagam, Sertifikat, Paspor, SIM, STNK, BPJS, Lainnya) — **fresh dari nol, tanpa data contoh**.
-Form tambah dokumen mengikuti kategorinya: field utama khusus per kategori,
-aturan masa berlaku per kategori, dan STNK dengan dua pengingat terpisah
-(pajak tahunan 1 thn & ganti kaleng 5 thn).
-Pengguna pertama langsung menambahkan anggota keluarganya sendiri lewat
-menu **Keluarga**, lalu dokumennya lewat tombol **＋**.
+### Semua dokumen penting keluarga, rapi dalam satu tempat — dari KTP sampai STNK, tidak ada yang terlewat masa berlakunya.
 
-## Tampilan aplikasi
+[![Versi Terbaru](https://img.shields.io/github/v/release/bebeicon/arsipkeluarga?style=for-the-badge&color=8b5cf6)](https://github.com/bebeicon/arsipkeluarga/releases/latest)
+[![Android APK](https://img.shields.io/badge/Android-APK%20Release-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/bebeicon/arsipkeluarga/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%2B%20Android-2b3440?style=for-the-badge)](https://bebeicon.github.io/arsipkeluarga/)
+
+**[🚀 Coba Web App](https://bebeicon.github.io/arsipkeluarga/)** ·
+**[📱 Unduh APK Android](https://github.com/bebeicon/arsipkeluarga/releases/latest)** ·
+**[📖 Panduan Pengguna](docs/PANDUAN-PENGGUNA.md)**
+
+</div>
+
+---
+
+## 😩 Masalahnya familiar?
+
+Dokumen keluarga tersebar di mana-mana — KTP di dompet, KK di map, ijazah di lemari, paspor entah di laci mana. Baru terasa penting saat dibutuhkan mendadak, dan yang paling sering terlewat: **masa berlaku**. Paspor habis saat mau berangkat, SIM mati saat razia, pajak STNK telat, ganti kaleng kelupaan.
+
+**Arsip Keluarga** menyelesaikan itu: satu aplikasi untuk mencatat, mencari, dan mengingatkan semua dokumen administrasi keluarga — dengan pengingat kedaluwarsa otomatis di beranda.
+
+## ✨ Fitur Unggulan
+
+| Fitur | Keterangan |
+|---|---|
+| 🗂️ **13 kategori dokumen** | KTP, KK, Akta, Ijazah, Transkrip, Akreditasi, Piagam, Sertifikat, Paspor, SIM, STNK, BPJS, Lainnya |
+| 🧩 **Form mengikuti kategori** | Field khusus otomatis per jenis dokumen — NIK & tanggal lahir (KTP), jenis akta & penerbit, jenjang/institusi/jurusan/tahun lulus (Ijazah), golongan (SIM), dan lainnya |
+| 🛵 **STNK dua pengingat terpisah** | Pajak tahunan (1 thn) dan ganti kaleng (5 thn) dicatat dan diingatkan masing-masing |
+| 🎓 **Transkrip & Akreditasi tertaut ijazah** | Pilih ijazah induknya; Akreditasi juga bisa dibedakan Program Studi / Perguruan Tinggi |
+| ⏰ **Pengingat kedaluwarsa** | Badge “Habis X hari lagi” di beranda — tidak ada lagi paspor/SIM lewat masa berlaku diam-diam |
+| 👨‍👩‍👧‍👦 **Profil anggota + foto** | Avatar foto tiap anggota, filter dokumen per anggota, cari berdasarkan judul/nomor/keterangan |
+| ⬇️ **Unduh, Edit, Hapus** | Satu ketukan dari detail dokumen; saat tambah dari tab kategori, kategori form langsung terpilih |
+| 🎨 **Tema warna fleksibel** | 6 palet lembut (Lilac Soft, Rose, Ocean, Mint, Peach, Slate) + warna bebas pilihanmu |
+| ☁️ **Google Drive khusus Ayah & Ibu** | Hanya kepala keluarga & istri yang bisa menghubungkan Drive — anak-anak tidak diberi opsi itu |
+| 🔐 **Login & pendaftaran kepala keluarga** | Gerbang masuk Google + konfirmasi “Apakah Anda kepala keluarga?” sebelum bisa mendaftar |
+| 📱 **Web + Android (APK)** | Dipakai di browser desktop (tampilan horizontal tanpa scroll di beranda) maupun HP via APK |
+
+## 📸 Tampilan Aplikasi
 
 ![Halaman login](docs/screenshots/01-halaman-login.png)
 
@@ -16,111 +46,57 @@ menu **Keluarga**, lalu dokumennya lewat tombol **＋**.
 
 ![Form tambah dokumen](docs/screenshots/04-form-tambah-dokumen.png)
 
-> Screenshot memakai nama keluarga Popinuts, Macha, Kikik & Kokik sebagai contoh tampilan — aplikasi aslinya
-> mulai dari kosong. Screenshot lainnya (daftar, halaman keluarga, detail
-> dokumen) ada di folder [`docs/screenshots/`](docs/screenshots/).
+> Screenshot memakai nama keluarga Popinuts, Macha, Kikik & Kokik sebagai contoh tampilan — aplikasi aslinya mulai dari kosong. Screenshot lainnya (daftar, halaman keluarga, detail dokumen) ada di folder [`docs/screenshots/`](docs/screenshots/).
 
-## Cara mengisi (ringkas)
+## 🚀 Mulai dalam 3 langkah
 
-Panduan lengkap dengan screenshot tiap langkah ada di
-**[`docs/PANDUAN-PENGGUNA.md`](docs/PANDUAN-PENGGUNA.md)**. Ringkasannya:
+1. **Daftar sebagai kepala keluarga** — di gerbang login, tab *Daftar*: isi nama, email, peran, jawab **Ya** pada konfirmasi kepala keluarga. Namamu otomatis menjadi anggota pertama.
+2. **Tambahkan anggota keluarga** — menu *Keluarga → ＋ Tambah Anggota* (nama, peran, foto profil opsional).
+3. **Tambahkan dokumen** — tekan **＋ Tambah Dokumen Baru**: judul berpola `Kategori – Nama Anggota` (cth. `Paspor – Macha`), kategori, pemilik, nomor, tanggal, dan lampiran pindaian.
 
-1. **Daftar dulu sebagai kepala keluarga** — di gerbang login, tab *Daftar*,
-   isi nama/email/peran, jawab **Ya** pada “Apakah Anda kepala keluarga?”
-   (tombol Daftar nonaktif sebelum itu), lalu klik Daftar. Kamu otomatis
-   menjadi anggota pertama.
-2. **Tambah anggota** — menu *Keluarga → ＋ Tambah Anggota*: nama, peran
-   (`Ayah`, `Ibu`, `Anak Pertama`, …), foto profil opsional.
-3. **Pasang foto profil** — ketuk 📷 di pojok avatar anggota; huruf inisial
-   diganti foto.
-4. **Tambah dokumen** — tombol **＋**: judul berpola `Kategori – Nama Anggota`
-   (cth. `KTP – Ayah`), kategori, pemilik, nomor dokumen, jumlah halaman,
-   tanggal terbit, tanggal kedaluwarsa (*khusus Paspor/Sertifikat*; yang
-   seumur hidup dikosongkan), keterangan, dan lampiran file pindaian.
-5. **Kelola** — ketuk kartu dokumen untuk *Unduh / Edit / Hapus*; saring &
-   cari dokumen lewat menu *Dokumen*. Hubungkan Google Drive hanya untuk
-   anggota berperan Ayah/Ibu (menu Keluarga), dan export cadangan JSON
-   berkala lewat menu *Atur*.
+Panduan lengkap per kolom formulir, pengelolaan dokumen, koneksi Google Drive, dan cadangan data ada di **[📖 Panduan Pengguna](docs/PANDUAN-PENGGUNA.md)**.
 
-## 📱 Unduh APK Android
+## 📲 Pilihan Menggunakan
 
-APK Android (debug-signed, untuk pasang langsung di HP) tersedia di halaman
-**Releases** GitHub repository ini:
+| Cara | Untuk siapa | Kelebihan |
+|---|---|---|
+| **Web App (Apps Script)** | Pemakaian bersama keluarga | Satu URL dibuka dari browser/perangkat apa pun; data tersimpan di Google Drive pemilik proyek |
+| **Alamat pendek GitHub Pages** | Tautan yang mudah dibagikan | Cukup alamat `username.github.io/arsipkeluarga/` — langsung diarahkan ke Web App |
+| **APK Android** | Pemakaian harian di HP | Ikon sendiri di layar utama, tombol Back menyusuri halaman, unduhan masuk ke folder Download |
+| **File statis `index.html`** | Coba cepat / offline | Langsung dibuka di browser, data tersimpan lokal di perangkat itu |
 
-👉 **https://github.com/bebeicon/arsipkeluarga/releases/latest**
+## 📂 Struktur Repository
 
-Unduh `ArsipKeluarga-v1.1.0.apk` dari aset rilis terbaru, salin ke HP, ketuk
-untuk memasang (izinkan *install from unknown source* bila diminta). Detail
-proyek Android & cara build ulang ada di [`apk-android/`](apk-android/README-APK.md).
+| Folder / File | Isi |
+|---|---|
+| `index.html` (root) | Redirector GitHub Pages ke Web App Apps Script |
+| `app/` | Aplikasi web utama (satu file, tanpa dependensi eksternal) |
+| `google-apps-script/` | `Code.gs` + `index.html` siap deploy sebagai Web App |
+| `redirect/` | File redirector alamat pendek pilihanmu (`/arsipkeluarga`) |
+| `apk-android/` | Proyek Android Studio + file APK hasil build |
+| `docs/` | Screenshot aplikasi & Panduan Pengguna |
+| `github-pages/` | Salinan redirector untuk hosting GitHub Pages |
 
-## Versi statis (folder ini)
+## 🔒 Privasi & Keamanan — dibaca dulu ya
 
-`index.html` adalah aplikasi satu file — cukup dibuka di browser apa pun,
-atau di-hosting statis (GitHub Pages, Netlify, dll). Data tersimpan di
-`localStorage` browser tersebut.
+- Versi **Apps Script** menyimpan data sebagai file JSON di **Google Drive pemilik proyek**. Mode deploy *Anyone* berarti siapa pun yang memegang URL bisa membuka arsip — jaga tautannya seperti kata sandi, dan bagikan hanya ke keluarga.
+- Login di aplikasi ini adalah **gerbang sisi aplikasi** (termasuk mode demo bila Google Client ID belum diisi); verifikasi identitas server-side yang sesungguhnya memerlukan backend/OAuth yang dikonfigurasi pemilik deployment.
+- **APK** di halaman Releases adalah build *debug-signed* untuk pemasangan langsung (*sideload*). Untuk Play Store diperlukan build release AAB dengan upload key sendiri.
+- Aplikasi mulai **fresh tanpa data contoh** — setiap rumah tangga mengisi keluarganya sendiri, dan datanya tidak tercampur dengan pengguna lain.
 
-## Versi Google Apps Script (bisa dibuka di browser apa pun)
+## 🛠️ Untuk Pengembang
 
-Folder [`google-apps-script/`](google-apps-script/README-GAS.md) berisi
-`Code.gs` + `index.html` siap deploy sebagai **Web App**: satu URL bisa
-dibuka dari Chrome/Edge/Firefox/Safari di HP atau laptop mana pun, dan
-datanya tersimpan di Google Drive pemilik proyek (bukan hanya satu browser).
+- Aplikasi web: satu file `index.html` (HTML/CSS/JS murni, tanpa framework) — mudah dibaca, diubah temanya (menu *Atur → 🎨 Tema Warna*), dan di-deploy ulang.
+- Backend Apps Script: `Code.gs` menyimpan state JSON di Drive dengan kunci lock; antarmuka memakai `google.script.run` dengan fallback `localStorage` untuk pemakaian statis.
+- Android: proyek Java/WebView standar di `apk-android/` (build via Android Studio atau `gradlew assembleDebug`).
+- Panduan deploy langkah demi langkah ada di [`google-apps-script/README-GAS.md`](google-apps-script/README-GAS.md) dan [`redirect/README.md`](redirect/README.md).
 
-## URL pendek sendiri (`/arsipkeluarga`)
+---
 
-URL Apps Script dari Google selalu panjang dan tidak bisa diganti namanya.
-Solusinya file redirector di [`redirect/`](redirect/README.md):
-taruh `redirect/arsipkeluarga.html` di hosting statis apa pun (isi `GAS_URL`
-dengan URL `/exec`), sehingga alamatnya bisa menjadi
-`domainkamu.com/arsipkeluarga` sesuai pilihanmu.
+<div align="center">
 
-## Cara membuka versi statis
+**Arsip Keluarga** — dibuat untuk merapikan dokumen keluarga Indonesia 🇮🇩
 
-Cukup buka `index.html` di browser, atau jalankan server lokal:
+[🚀 Coba Web App](https://bebeicon.github.io/arsipkeluarga/) · [📱 Unduh APK](https://github.com/bebeicon/arsipkeluarga/releases/latest) · [📖 Panduan](docs/PANDUAN-PENGGUNA.md)
 
-```powershell
-python -m http.server 8000
-# lalu buka http://localhost:8000
-```
-
-## Fitur
-
-- **Login & Daftar (gerbang awal)** — halaman depan dengan tombol
-  **Masuk dengan Google** dan tab Masuk/Daftar. Di form Daftar ada konfirmasi
-  *“Apakah Anda kepala keluarga?”*: tombol **Daftar** nonaktif sampai
-  jawabannya **Ya** (jawaban “Bukan” menampilkan penjelasan bahwa pendaftaran
-  hanya untuk kepala keluarga). Pendaftar otomatis tercatat sebagai pengguna
-  dan menjadi anggota pertama; pengguna lain masuk lewat tab Masuk.
-  Tanpa Google Client ID, tombol Google berjalan sebagai simulasi demo yang
-  dilabeli jelas — isi konstanta `GOOGLE_CLIENT_ID` di kode (atau Google
-  Client ID di menu Atur) untuk tombol Google asli. Sesi tersimpan per
-  perangkat/browser; keluar lewat **Atur → Akun Saya → Keluar**.
-
-- **Tema warna fleksibel** (menu *Atur → 🎨 Tema Warna*) — 6 palet lembut
-  siap pakai (Lilac Soft sebagai bawaan, Rose, Ocean, Mint, Peach, Slate)
-  plus **warna bebas**: geser pemilih warna dan seluruh palet (latar, kartu,
-  aksen) dihitung otomatis. Pilihan tersimpan dan langsung diterapkan.
-- **Beranda** — total dokumen, anggota, halaman, & yang perlu diperbarui;
-  grid 8 kategori; pengingat “segera kedaluwarsa”; dokumen terbaru.
-  Di desktop Beranda pas satu layar tanpa scroll vertikal.
-- **Dokumen** — cari judul/nomor/keterangan, filter kategori & anggota,
-  ketuk kartu untuk detail dokumen (di sana ada **⬇ Unduh**, **✎ Edit**, **🗑 Hapus**).
-- **＋ Tambah / Edit / Hapus dokumen** — judul, kategori, pemilik, nomor,
-  tanggal terbit & kedaluwarsa, jumlah halaman, keterangan, dan lampiran file
-  (pratinjau gambar disimpan lokal).
-- **Keluarga** — kartu anggota dengan foto profil (tombol 📷 di avatar,
-  huruf inisial diganti foto) + jumlah dokumen masing-masing.
-- **Google Drive — khusus Ayah & Ibu**: connection option hanya untuk
-  anggota berperan Ayah/Ibu (menu Keluarga & Atur); anggota lain tidak bisa
-  menghubungkan Drive. Tanpa Client ID berjalan sebagai simulasi demo yang
-  dilabeli jelas; dengan Client ID di menu Atur, login memakai Google
-  Identity Services (izin `drive.file`, token hanya di memori sesi).
-- **Atur** — ganti nama aplikasi, Export/Import cadangan JSON,
-  reset ke keadaan kosong.
-- Popup tidak tertutup saat drag seleksi teks dari dalam form dilepas di luar.
-
-## Publikasi untuk orang lain
-
-Setiap orang cukup mengambil folder ini (atau deploy `google-apps-script/`
-dengan akun Google-nya sendiri) — aplikasi mulai dari kosong dan data
-keluarga mereka tersimpan di akun/perangkat mereka sendiri.
+</div>
