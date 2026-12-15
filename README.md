@@ -1,7 +1,10 @@
 # 🗂️ Arsip Keluarga
 
 Aplikasi arsip dokumen administrasi keluarga (KTP, KK, Akta, Ijazah, Piagam,
-Sertifikat, Paspor, Lainnya) — **fresh dari nol, tanpa data contoh**.
+Sertifikat, Paspor, SIM, STNK, BPJS, Lainnya) — **fresh dari nol, tanpa data contoh**.
+Form tambah dokumen mengikuti kategorinya: field utama khusus per kategori,
+aturan masa berlaku per kategori, dan STNK dengan dua pengingat terpisah
+(pajak tahunan 1 thn & ganti kaleng 5 thn).
 Pengguna pertama langsung menambahkan anggota keluarganya sendiri lewat
 menu **Keluarga**, lalu dokumennya lewat tombol **＋**.
 

@@ -126,14 +126,23 @@ melihat dokumen-dokumen miliknya saja.
    | Kolom | Cara mengisi |
    |---|---|
    | **Judul dokumen \*** | Pola yang sama untuk semua: `Kategori – Nama Anggota`, contoh: `KTP – Popinuts`, `Paspor – Macha`. Judul rapi = mudah dicari. |
-   | **Kategori** | Pilih yang cocok: KTP, Kartu Keluarga (KK), Akta, Ijazah, Piagam, Sertifikat, Paspor, Lainnya. |
+   | **Kategori** | Pilih yang cocok: KTP, Kartu Keluarga (KK), Akta, Ijazah, Piagam, Sertifikat, Paspor, SIM, STNK, BPJS, Lainnya. Field di bawahnya langsung berubah mengikuti kategori yang dipilih. |
    | **Pemilik** | Pilih anggota pemilik dokumen ini. Muncul catatan biru bila pemilik (Ayah/Ibu) sudah terhubung ke Google Drive. |
-   | **Nomor dokumen** | Nomor pada dokumennya: NIK (KTP/KK), Nomor Akta, Nomor Paspor, Nomor Ijazah, dsb. Boleh dikosongkan. |
+   | **Nomor dokumen** | Labelnya mengikuti kategori: **NIK** (KTP), **No. KK**, **No. Akta**, **No. Ijazah**, **No. Paspor**, **No. SIM**, **No. STNK**, **No. Kartu BPJS**. Boleh dikosongkan. |
+   | **Field khusus kategori** | Muncul otomatis di bawah kolom tanggal, contoh: Tanggal Lahir (KTP) • Tanggal Cetak (KK) • Jenis Akta + Penerbit • Jenjang/Institusi/Jurusan/Tahun Lulus (Ijazah) • Nama Lomba/Penyelenggara/Tahun (Piagam) • Lembaga (Sertifikat) • Kantor Imigrasi (Paspor) • Golongan A/B/C (SIM) • No. Polisi + Merk/Tipe (STNK) • Jenis + Faskes Tk.1 (BPJS). |
    | **Jumlah halaman** | Berapa halaman isi dokumen itu (mis. ijazah + transkrip = 2). Dipakai untuk statistik total halaman. |
    | **Tanggal terbit** | Lihat di dokumennya. |
-   | **Kedaluwarsa** | *Khusus dokumen bertenggat*: Paspor dan Sertifikat — isi tanggalnya agar muncul di pengingat “segera kedaluwarsa”. KTP/KK/Akta/Ijazah yang seumur hidup: **kosongkan saja**. |
+   | **Kedaluwarsa** | Aturan per kategori: **Paspor & SIM wajib diisi** (Paspor umumnya 5/10 thn, SIM 5 thn) • **Sertifikat & Lainnya opsional** (isi bila bertenggat) • **KTP/KK/Akta/Ijazah/Piagam/BPJS tanpa kedaluwarsa** — kolomnya disembunyikan. **STNK memakai dua kolom terpisah** (lihat catatan di bawah). |
    | **Keterangan** | Catatan bebas: di mana asli disimpan, untuk apa, status perpanjangan, dsb. |
    | **File dokumen** | Lampirkan hasil pindai/foto dokumennya (JPG/PNG/PDF). Tips: pindai dengan mode **Dokumen** di Google Drive/Google Lens agar tidak buram dan miring. |
+
+   > 🛵 **Khusus STNK — dua pengingat terpisah:** karena di Indonesia STNK punya
+   > siklus pajak tahunan (1 thn) dan ganti kaleng/plat 5 tahunan, form STNK
+   > menampilkan dua kolom tanggal sendiri: **Pajak Tahunan (1 thn)** dan
+   > **Masa Berlaku Kaleng (5 thn)**, lengkap dengan No. Polisi dan Merk/Tipe
+   > kendaraan. Di Beranda dan detail dokumen, pengingat STNK memakai jadwal
+   > yang **paling dekat** jatuhnya (mis. “Pajak Tahunan: Habis 20 hari lagi”),
+   > sedangkan jadwal satunya tetap tampil di detail dokumen.
 
 3. Klik **💾 Simpan Dokumen**. Dokumen langsung masuk hitungan kategori
    di Beranda dan daftar di menu Dokumen.

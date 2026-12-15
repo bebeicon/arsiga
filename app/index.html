@@ -368,7 +368,7 @@
     .sec-title{font-size:19px;margin-bottom:15px}
 
     /* Kategori: 8 sejajar dalam satu baris */
-    .cat-grid{grid-template-columns:repeat(8,1fr);gap:14px;margin-bottom:28px}
+    .cat-grid{grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:28px}
     .cat{padding:20px 8px 15px;border-radius:18px}
     .cat:hover{border-color:var(--accent);transform:translateY(-3px)}
     .cat .name{font-size:13px}
@@ -431,7 +431,7 @@
     #view-beranda .stats{flex:0 0 auto;margin-bottom:0;padding:16px 26px}
     #view-beranda .stats .total{font-size:54px}
     #view-beranda .sec-title{flex:0 0 auto;margin:0}
-    #view-beranda .cat-grid{flex:0 0 auto;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:0}
+    #view-beranda .cat-grid{flex:0 0 auto;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:0}
     #view-beranda .cat{padding:11px 4px 9px;gap:3px}
     #view-beranda .cat .icon{font-size:23px;height:28px}
     #view-beranda .cat .name{font-size:11px}
@@ -667,22 +667,27 @@
   <div class="sheet">
     <div class="grab"></div>
     <h2 id="docFormTitle">Tambah Dokumen</h2>
-    <p class="sub">Isi data dokumen administrasi keluarga. Tanggal kedaluwarsa boleh dikosongkan untuk dokumen seumur hidup (KTP, KK, Akta, Ijazah).</p>
+    <p class="sub">Isi data dokumen administrasi keluarga. Field mengikuti kategorinya: KTP/KK/Akta/Ijazah/Piagam/BPJS tanpa kedaluwarsa, Paspor & SIM wajib tanggal kedaluwarsa, STNK punya dua jadwal terpisah (pajak 1 thn & ganti kaleng 5 thn).</p>
     <form id="docForm" onsubmit="saveDoc(event)">
       <div class="field"><label>Judul dokumen *</label><input id="fJudul" required placeholder="cth: KTP – Nama Anggota"></div>
       <div class="two">
-        <div class="field"><label>Kategori</label><select id="fKategori"></select></div>
+        <div class="field"><label>Kategori</label><select id="fKategori" onchange="onCategoryFormChange()"></select></div>
         <div class="field"><label>Pemilik</label><select id="fPemilik" onchange="updateDriveOwnerNote()"></select></div>
       </div>
       <p id="driveOwnerNote" style="display:none;font-size:12px;line-height:1.55;color:var(--accent2);margin:-4px 0 12px"></p>
       <div class="two">
-        <div class="field"><label>Nomor dokumen</label><input id="fNomor" placeholder="NIK / No. Akta / No. Paspor…"></div>
+        <div class="field"><label id="fNomorLabel">Nomor dokumen</label><input id="fNomor" placeholder="NIK / No. Akta / No. Paspor…"></div>
         <div class="field"><label>Jumlah halaman</label><input id="fHalaman" type="number" min="1" value="1"></div>
       </div>
       <div class="two">
         <div class="field"><label>Tanggal terbit</label><input id="fTerbit" type="date"></div>
-        <div class="field"><label>Kedaluwarsa (opsional)</label><input id="fKedaluwarsa" type="date"><div class="hint">Kosongkan = seumur hidup / tidak kedaluwarsa</div></div>
+        <div class="field" id="fKedaluwarsaField"><label>Kedaluwarsa</label><input id="fKedaluwarsa" type="date"><div class="hint" id="fKedaluwarsaHint">Kosongkan = seumur hidup / tidak kedaluwarsa</div></div>
       </div>
+      <div id="fStnkDates" class="two" style="display:none">
+        <div class="field"><label>🗓️ Pajak Tahunan (1 thn)</label><input id="fPajak" type="date"><div class="hint">Jatuh tempo pajak tahunan berikutnya — pengingat terpisah</div></div>
+        <div class="field"><label>🗓️ Masa Berlaku Kaleng (5 thn)</label><input id="fKaleng" type="date"><div class="hint">Ganti kaleng / plat nomor 5 tahunan — pengingat terpisah</div></div>
+      </div>
+      <div id="fExtraFields"></div>
       <div class="field"><label>Keterangan</label><textarea id="fKet" placeholder="Catatan tambahan…"></textarea></div>
       <div class="field">
         <label>File dokumen (demo: pratinjau saja)</label>
@@ -833,8 +838,26 @@ const CATS = [
   {id:'piagam',     label:'Piagam',         icon:'🏅'},
   {id:'sertifikat', label:'Sertifikat',     icon:'📄'},
   {id:'paspor',     label:'Paspor',         icon:'🛂'},
+  {id:'sim',        label:'SIM',            icon:'🚗'},
+  {id:'stnk',       label:'STNK',           icon:'🛵'},
+  {id:'bpjs',       label:'BPJS',           icon:'🏥'},
   {id:'lainnya',    label:'Lainnya',        icon:'📁'},
 ];
+/* Skema field utama per kategori (sesuai tabel kategori) */
+const CAT_SCHEMAS = {
+  ktp:        { nomorLabel:'NIK', expiry:'none', fields:[ {key:'tanggalLahir', label:'Tanggal Lahir', type:'date'} ] },
+  kk:         { nomorLabel:'No. KK', expiry:'none', fields:[ {key:'tanggalCetak', label:'Tanggal Cetak', type:'date'} ] },
+  akta:       { nomorLabel:'No. Akta', expiry:'none', fields:[ {key:'jenisAkta', label:'Jenis Akta', type:'select', options:['Akta Kelahiran','Akta Nikah','Akta Cerai','Akta Kematian','Lainnya']}, {key:'penerbit', label:'Penerbit', type:'text', placeholder:'cth: Dukcapil / KUA'} ] },
+  ijazah:     { nomorLabel:'No. Ijazah', expiry:'none', fields:[ {key:'jenjang', label:'Jenjang', type:'select', options:['SD','SMP','SMA','D3','S1','S2','S3','Lainnya']}, {key:'institusi', label:'Institusi / Sekolah / Universitas', type:'text'}, {key:'jurusan', label:'Jurusan', type:'text'}, {key:'tahunLulus', label:'Tahun Lulus', type:'number', placeholder:'cth: 2012'} ] },
+  piagam:     { nomorLabel:'Nomor Piagam (opsional)', expiry:'none', fields:[ {key:'namaLomba', label:'Nama Lomba / Acara', type:'text'}, {key:'penyelenggara', label:'Penyelenggara', type:'text'}, {key:'tahun', label:'Tahun', type:'number'} ] },
+  sertifikat: { nomorLabel:'Nomor Sertifikat', expiry:'optional', expiryHint:'Sebagian sertifikat bertenggat (mis. TOEFL) — isi bila ada.', fields:[ {key:'lembaga', label:'Lembaga Penerbit', type:'text'} ] },
+  paspor:     { nomorLabel:'No. Paspor', expiry:'required', expiryHint:'Umumnya berlaku 5 atau 10 tahun — isi tanggal kedaluwarsa yang tertera di paspor.', fields:[ {key:'kantorImigrasi', label:'Kantor Imigrasi Penerbit', type:'text'} ] },
+  sim:        { nomorLabel:'No. SIM', expiry:'required', expiryHint:'SIM berlaku 5 tahun — isi tanggal kedaluwarsa yang tertera di kartu.', fields:[ {key:'golongan', label:'Golongan SIM', type:'select', options:['A','B I','B II','C','D','Lainnya']} ] },
+  stnk:       { nomorLabel:'No. STNK', expiry:'dual', fields:[ {key:'nomorPolisi', label:'No. Polisi', type:'text', placeholder:'cth: B 1234 ABC'}, {key:'merkTipe', label:'Merk / Tipe Kendaraan', type:'text', placeholder:'cth: Honda Vario 125'} ] },
+  bpjs:       { nomorLabel:'No. Kartu BPJS', expiry:'none', fields:[ {key:'jenisBpjs', label:'Jenis BPJS', type:'select', options:['Kesehatan','Ketenagakerjaan']}, {key:'faskes', label:'Faskes Tingkat 1 (opsional)', type:'text', placeholder:'cth: Puskesmas / Klinik ...'} ] },
+  lainnya:    { nomorLabel:'Nomor Dokumen', expiry:'optional', fields:[ {key:'jenisTag', label:'Jenis / Tag Dokumen', type:'text', placeholder:'cth: Sertifikat kursus, kartu familia, dll'} ] },
+};
+function catSchema(id){ return CAT_SCHEMAS[id] || { nomorLabel:'Nomor Dokumen', expiry:'optional', fields:[] }; }
 const PALETTE = ['#ec4899','#a855f7','#3b82f6','#8b5cf6','#f59e0b','#22c55e','#f43f5e','#6366f1','#d946ef'];
 const LS_KEY = 'arsipKeluargaV2'; /* V2 = fresh, tanpa data contoh */
 
@@ -900,14 +923,27 @@ function daysUntil(iso){
   const t = new Date(iso + 'T00:00:00');
   return Math.round((t - now) / 86400000);
 }
+function docExpiryList(doc){
+  if(doc.kategori === 'stnk'){
+    const out = [];
+    if(doc.kedaluwarsaPajak) out.push({ which:'Pajak Tahunan', iso:doc.kedaluwarsaPajak, days:daysUntil(doc.kedaluwarsaPajak) });
+    if(doc.kedaluwarsaKaleng) out.push({ which:'Ganti Kaleng', iso:doc.kedaluwarsaKaleng, days:daysUntil(doc.kedaluwarsaKaleng) });
+    return out;
+  }
+  return doc.kedaluwarsa ? [{ which:'', iso:doc.kedaluwarsa, days:daysUntil(doc.kedaluwarsa) }] : [];
+}
 function expiryInfo(doc){
-  const d = daysUntil(doc.kedaluwarsa);
-  if(d === null) return { days:null, label:'Seumur hidup', cls:'neutral' };
-  if(d < 0)  return { days:d, label:'⚠️ Sudah kedaluwarsa (' + Math.abs(d) + ' hari lalu)', cls:'danger' };
-  if(d === 0) return { days:d, label:'Habis hari ini!', cls:'danger' };
-  if(d <= 30) return { days:d, label:'Habis ' + d + ' hari lagi', cls:'danger' };
-  if(d <= 90) return { days:d, label:'Habis ' + d + ' hari lagi', cls:'soon' };
-  return { days:d, label:'Aman · habis ' + d + ' hari lagi', cls:'ok' };
+  const list = docExpiryList(doc);
+  if(!list.length) return { days:null, label:(doc.kategori === 'stnk' ? 'Jadwal pajak/kaleng belum diisi' : 'Seumur hidup'), cls:'neutral' };
+  let best = list[0];
+  list.forEach(x => { if(x.days < best.days) best = x; });
+  const d = best.days;
+  const pre = best.which ? best.which + ': ' : '';
+  if(d < 0)  return { days:d, label:'⚠️ ' + pre + 'Sudah kedaluwarsa (' + Math.abs(d) + ' hari lalu)', cls:'danger' };
+  if(d === 0) return { days:d, label:pre + 'Habis hari ini!', cls:'danger' };
+  if(d <= 30) return { days:d, label:pre + 'Habis ' + d + ' hari lagi', cls:'danger' };
+  if(d <= 90) return { days:d, label:pre + 'Habis ' + d + ' hari lagi', cls:'soon' };
+  return { days:d, label:pre + 'Aman · habis ' + d + ' hari lagi', cls:'ok' };
 }
 function fmtDate(iso){
   if(!iso) return '—';
@@ -1014,7 +1050,7 @@ function filteredDocs(){
     if(filterMember !== 'semua' && d.pemilikId !== filterMember) return false;
     if(q){
       const mem = memberById(d.pemilikId);
-      const hay = (d.judul + ' ' + (d.nomor||'') + ' ' + (d.keterangan||'') + ' ' + catById(d.kategori).label + ' ' + (mem ? mem.nama : '')).toLowerCase();
+      const hay = (d.judul + ' ' + (d.nomor||'') + ' ' + (d.keterangan||'') + ' ' + catById(d.kategori).label + ' ' + (mem ? mem.nama : '') + ' ' + Object.values(d.extra || {}).join(' ') + ' ' + (d.kedaluwarsaPajak || '') + ' ' + (d.kedaluwarsaKaleng || '')).toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
@@ -1075,6 +1111,44 @@ function onMemberFilter(v){ filterMember = v; renderDocs(); }
 function onSearch(v){ searchQ = v; renderDocs(); }
 
 /* ================= FORM DOKUMEN ================= */
+function renderExtraFields(catId, extra){
+  const sch = catSchema(catId);
+  const box = $('fExtraFields');
+  if(!box) return;
+  box.innerHTML = sch.fields.map(f => {
+    const val = (extra && extra[f.key]) || '';
+    let input = '';
+    if(f.type === 'select'){
+      input = '<select id="extra_' + f.key + '">' + f.options.map(o => '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+    }else{
+      input = '<input id="extra_' + f.key + '" type="' + f.type + '" value="' + esc(val) + '" placeholder="' + esc(f.placeholder || '') + '">';
+    }
+    return '<div class="field"><label>' + esc(f.label) + '</label>' + input + '</div>';
+  }).join('');
+}
+function collectExtraValues(){
+  const sch = catSchema($('fKategori').value);
+  const ex = {};
+  sch.fields.forEach(f => {
+    const el = $('extra_' + f.key);
+    if(el && el.value.trim() !== '') ex[f.key] = el.value.trim();
+  });
+  return ex;
+}
+function onCategoryFormChange(){
+  const catId = $('fKategori').value;
+  const sch = catSchema(catId);
+  $('fNomorLabel').textContent = sch.nomorLabel;
+  const isDual = sch.expiry === 'dual';
+  $('fKedaluwarsaField').style.display = (sch.expiry === 'none' || isDual) ? 'none' : '';
+  $('fStnkDates').style.display = isDual ? '' : 'none';
+  $('fKedaluwarsaHint').textContent = sch.expiryHint || 'Kosongkan = seumur hidup / tidak kedaluwarsa';
+  $('fKedaluwarsa').required = sch.expiry === 'required';
+  if(sch.expiry === 'none' || isDual) $('fKedaluwarsa').value = '';
+  const baseExtra = editingId ? ((state.docs.find(d => d.id === editingId) || {}).extra || null) : null;
+  renderExtraFields(catId, baseExtra);
+}
+
 function openDocForm(docId){
   editingId = docId || null;
   pendingFile = { name:'', data:'' };
@@ -1104,6 +1178,11 @@ function openDocForm(docId){
     $('fileLabel').innerHTML = '📎 <b>Klik untuk memilih file</b><br>JPG / PNG / PDF hasil pindai dari HP';
   }
   $('fFile').value = '';
+  onCategoryFormChange();
+  if(editingId){
+    const cur = state.docs.find(x => x.id === editingId);
+    if(cur){ $('fPajak').value = cur.kedaluwarsaPajak || ''; $('fKaleng').value = cur.kedaluwarsaKaleng || ''; }
+  }
   updateDriveOwnerNote();
   openOverlay('docOverlay');
 }
@@ -1133,6 +1212,9 @@ function saveDoc(ev){
     halaman: parseInt($('fHalaman').value, 10) || 1,
     terbit: $('fTerbit').value,
     kedaluwarsa: $('fKedaluwarsa').value,
+    kedaluwarsaPajak: $('fKategori').value === 'stnk' ? $('fPajak').value : '',
+    kedaluwarsaKaleng: $('fKategori').value === 'stnk' ? $('fKaleng').value : '',
+    extra: collectExtraValues(),
     keterangan: $('fKet').value.trim(),
     fileName: pendingFile.name,
     fileData: pendingFile.data,
@@ -1164,6 +1246,22 @@ function openDetail(id){
   const preview = d.fileData
     ? '<img src="' + d.fileData + '" alt="Pratinjau dokumen">'
     : '<div style="font-size:42px">' + cat.icon + '</div>';
+  let expiryRows = '';
+  if(d.kategori === 'stnk'){
+    const pInfo = d.kedaluwarsaPajak ? (() => { const dd = daysUntil(d.kedaluwarsaPajak); return dd < 0 ? 'Sudah kedaluwarsa (' + Math.abs(dd) + ' hari lalu)' : dd === 0 ? 'Habis hari ini' : 'Habis ' + dd + ' hari lagi'; })() : 'Belum diisi';
+    const kInfo = d.kedaluwarsaKaleng ? (() => { const dd = daysUntil(d.kedaluwarsaKaleng); return dd < 0 ? 'Sudah kedaluwarsa (' + Math.abs(dd) + ' hari lalu)' : dd === 0 ? 'Habis hari ini' : 'Habis ' + dd + ' hari lagi'; })() : 'Belum diisi';
+    expiryRows =
+      '<div class="kv"><span class="k">Pajak Tahunan (1 thn)</span><span class="v">' + (d.kedaluwarsaPajak ? fmtDate(d.kedaluwarsaPajak) + ' (' + pInfo + ')' : '—') + '</span></div>' +
+      '<div class="kv"><span class="k">Masa Berlaku Kaleng (5 thn)</span><span class="v">' + (d.kedaluwarsaKaleng ? fmtDate(d.kedaluwarsaKaleng) + ' (' + kInfo + ')' : '—') + '</span></div>';
+  }else{
+    expiryRows = '<div class="kv"><span class="k">Kedaluwarsa</span><span class="v">' + (d.kedaluwarsa ? fmtDate(d.kedaluwarsa) + ' (' + esc(ex.label) + ')' : 'Seumur hidup') + '</span></div>';
+  }
+  const extraRows = (catSchema(d.kategori).fields || []).map(f => {
+    const v = d.extra ? d.extra[f.key] : '';
+    if(v === undefined || v === '') return '';
+    const shown = f.type === 'date' ? fmtDate(v) : String(v);
+    return '<div class="kv"><span class="k">' + esc(f.label) + '</span><span class="v">' + esc(shown) + '</span></div>';
+  }).join('');
   $('detailContent').innerHTML =
     '<div class="detail-head">' +
       '<span class="thumb">' + (d.fileData ? '<img src="' + d.fileData + '" alt="">' : esc(cat.icon)) + '</span>' +
@@ -1174,7 +1272,7 @@ function openDetail(id){
     '<div class="kv"><span class="k">Pemilik</span><span class="v">' + (mem ? esc(mem.nama) + ' · ' + esc(mem.peran || '') : '—') + '</span></div>' +
     '<div class="kv"><span class="k">Nomor dokumen</span><span class="v">' + esc(d.nomor || '—') + '</span></div>' +
     '<div class="kv"><span class="k">Tanggal terbit</span><span class="v">' + fmtDate(d.terbit) + '</span></div>' +
-    '<div class="kv"><span class="k">Kedaluwarsa</span><span class="v">' + (d.kedaluwarsa ? fmtDate(d.kedaluwarsa) + ' (' + esc(ex.label) + ')' : 'Seumur hidup') + '</span></div>' +
+    expiryRows + extraRows +
     '<div class="kv"><span class="k">Jumlah halaman</span><span class="v">' + (d.halaman || 1) + ' halaman</span></div>' +
     (d.keterangan ? '<div class="kv"><span class="k">Keterangan</span><span class="v">' + esc(d.keterangan) + '</span></div>' : '') +
     '<div class="kv"><span class="k">Ditambahkan</span><span class="v">' + fmtDate(d.createdAt) + '</span></div>' +
@@ -1220,7 +1318,12 @@ function downloadDocument(id){
     'Pemilik        : ' + (mem ? mem.nama + ' (' + (mem.peran || '') + ')' : '-'),
     'Nomor dokumen  : ' + (d.nomor || '-'),
     'Tanggal terbit : ' + (d.terbit ? fmtDate(d.terbit) : '-'),
-    'Kedaluwarsa    : ' + (d.kedaluwarsa ? fmtDate(d.kedaluwarsa) + ' (' + ex.label + ')' : 'Seumur hidup'),
+    'Kedaluwarsa    : ' + (d.kategori === 'stnk' ? '(lihat Pajak Tahunan & Ganti Kaleng di bawah)' : (d.kedaluwarsa ? fmtDate(d.kedaluwarsa) + ' (' + ex.label + ')' : 'Seumur hidup')),
+    ...(d.kategori === 'stnk' ? [
+      'Pajak Tahunan  : ' + (d.kedaluwarsaPajak ? fmtDate(d.kedaluwarsaPajak) : '-'),
+      'Ganti Kaleng   : ' + (d.kedaluwarsaKaleng ? fmtDate(d.kedaluwarsaKaleng) : '-'),
+    ] : []),
+    ...(catSchema(d.kategori).fields || []).filter(f => d.extra && d.extra[f.key]).map(f => f.label + ' : ' + (f.type === 'date' ? fmtDate(d.extra[f.key]) : d.extra[f.key])),
     'Jumlah halaman : ' + (d.halaman || 1),
     'Nama file      : ' + (d.fileName || '(belum ada file)'),
     'Keterangan     : ' + (d.keterangan || '-'),
