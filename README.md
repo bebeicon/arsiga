@@ -13,7 +13,7 @@ menu **Keluarga**, lalu dokumennya lewat tombol **＋**.
 
 ![Form tambah dokumen](docs/screenshots/04-form-tambah-dokumen.png)
 
-> Screenshot memakai nama ilustrasi (Andi, Sari, Rian, Tina) — aplikasi aslinya
+> Screenshot memakai nama keluarga Popinuts, Macha, Byno, Nina, Kikik & Kokik sebagai contoh tampilan — aplikasi aslinya
 > mulai dari kosong. Screenshot lainnya (daftar, halaman keluarga, detail
 > dokumen) ada di folder [`docs/screenshots/`](docs/screenshots/).
 

@@ -1,8 +1,8 @@
 # 📖 Panduan Pengguna — Arsip Keluarga
 
-> Screenshot di panduan ini memakai nama ilustrasi (Andi, Sari, Rian, Tina)
-> hanya sebagai contoh. Aplikasi aslinya **mulai dari kosong** — kamu mengisi
-> keluarga dan dokumenmu sendiri lewat langkah-langkah di bawah.
+> Screenshot di panduan ini memakai nama keluarga Popinuts, Macha, Byno,
+> Nina, Kikik & Kokik sebagai contoh tampilan. Aplikasi aslinya **mulai dari
+> kosong** — kamu mengisi keluarga dan dokumenmu sendiri lewat langkah di bawah.
 
 ## 1. Aplikasi ini untuk apa?
 
@@ -98,7 +98,7 @@ sebagai **anggota pertama**. Berikutnya:
 
 1. Buka menu **Keluarga** → klik **＋ Tambah Anggota**.
 2. Isi:
-   - **Nama** — nama lengkap anggota, misalnya `Sari Dewi`.
+   - **Nama** — nama lengkap anggota, misalnya `Macha Dewi`.
    - **Peran dalam keluarga** — tulis persis perannya, misalnya
      `Ibu`, `Anak Pertama`, `Anak Kedua`. Peran **Ayah** dan **Ibu**
      penting: hanya dua peran ini yang boleh menghubungkan Google Drive.
@@ -125,7 +125,7 @@ melihat dokumen-dokumen miliknya saja.
 
    | Kolom | Cara mengisi |
    |---|---|
-   | **Judul dokumen \*** | Pola yang sama untuk semua: `Kategori – Nama Anggota`, contoh: `KTP – Andi`, `Paspor – Sari`. Judul rapi = mudah dicari. |
+   | **Judul dokumen \*** | Pola yang sama untuk semua: `Kategori – Nama Anggota`, contoh: `KTP – Popinuts`, `Paspor – Macha`. Judul rapi = mudah dicari. |
    | **Kategori** | Pilih yang cocok: KTP, Kartu Keluarga (KK), Akta, Ijazah, Piagam, Sertifikat, Paspor, Lainnya. |
    | **Pemilik** | Pilih anggota pemilik dokumen ini. Muncul catatan biru bila pemilik (Ayah/Ibu) sudah terhubung ke Google Drive. |
    | **Nomor dokumen** | Nomor pada dokumennya: NIK (KTP/KK), Nomor Akta, Nomor Paspor, Nomor Ijazah, dsb. Boleh dikosongkan. |
@@ -182,7 +182,7 @@ melihat dokumen-dokumen miliknya saja.
 ## 4. Tips agar arsip selalu rapi
 
 1. **Satu pola nama untuk semua** — judul & nama file pindaian sama-sama
-   memakai format `Kategori – Nama Anggota` (mis. `Paspor – Sari`).
+   memakai format `Kategori – Nama Anggota` (mis. `Paspor – Macha`).
 2. **Isi tanggal kedaluwarsa Paspor/Sertifikat** — tanpa tanggal itu,
    pengingat “segera kedaluwarsa” tidak bisa bekerja untuk dokumen tersebut.
 3. **Catat lokasi fisik aslinya** di kolom Keterangan (mis. “map biru,
