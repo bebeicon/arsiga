@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icon.svg" alt="Ikon Arsip Keluarga" width="96">
+
 # 🗂️ Arsip Keluarga
 
 ### Semua dokumen penting keluarga, rapi dalam satu tempat — dari KTP sampai STNK, tidak ada yang terlewat masa berlakunya.
