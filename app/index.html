@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#17102a">
+<meta name="description" content="Arsip Keluarga — rapikan dokumen administrasi keluarga: KTP, KK, Akta, Ijazah, Paspor, dan lainnya.">
+<title>Arsip Keluarga</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#140f24;
+    --bg2:#1a1430;
+    --card:#1e1738;
+    --card2:#2a1f4d;
+    --border:#3d2f66;
+    --lilac:#8b5cf6;
+    --lilac2:#c4b5fd;
+    --lilac-dark:#7c3aed;
+    --text:#f5f0ff;
+    --muted:#a99ecf;
+    --yellow:#facc15;
+    --red:#fb7185;
+    --orange:#fb923c;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(700px 400px at 15% 0%, rgba(139,92,246,.18), transparent 60%),
+      radial-gradient(700px 400px at 90% 100%, rgba(236,72,153,.10), transparent 60%),
+      #0d0918;
+    color:var(--text);
+    min-height:100dvh;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit}
+  ::-webkit-scrollbar{width:0;height:0}
+
+  .app{
+    max-width:430px;margin:0 auto;min-height:100dvh;position:relative;
+    background:linear-gradient(180deg,#17102a 0%,var(--bg) 30%);
+    padding:18px 16px 112px;
+    border-left:1px solid rgba(196,181,253,.12);
+    border-right:1px solid rgba(196,181,253,.12);
+  }
+  @media(min-width:600px){
+    .app{margin:22px auto;min-height:calc(100dvh - 44px);border-radius:28px;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:visible}
+  }
+
+  /* ===== Header ===== */
+  .topbar{display:flex;align-items:center;gap:12px;padding:4px 2px 16px}
+  .logo{
+    width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;font-size:24px;
+    background:linear-gradient(135deg,var(--lilac2),var(--lilac-dark));box-shadow:0 8px 20px rgba(139,92,246,.35);
+  }
+  .topbar h1{font-size:19px;font-weight:800;letter-spacing:.2px;line-height:1.15}
+  .topbar p{font-size:12.5px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:5px}
+  .topbar p .folder{color:var(--yellow)}
+  .avatar-head{
+    margin-left:auto;width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:17px;background:#ec4899;color:#fff;box-shadow:0 6px 16px rgba(236,72,153,.35);
+  }
+
+  /* ===== Banner ===== */
+  .banner{
+    background:linear-gradient(135deg,#3a2d08,#2e2407);border:1px solid #6b5310;color:#fde68a;
+    border-radius:16px;padding:13px 36px 13px 14px;font-size:13px;line-height:1.5;display:flex;gap:10px;margin-bottom:16px;position:relative;
+  }
+  .banner b{color:var(--yellow)}
+  .banner .warn{font-size:17px;flex:0 0 auto}
+  .banner .close{position:absolute;top:6px;right:8px;color:#fde68a;opacity:.7;font-size:16px;padding:4px}
+
+  /* ===== Stats ===== */
+  .stats{
+    position:relative;overflow:hidden;border-radius:var(--radius);padding:20px 18px 18px;margin-bottom:22px;
+    background:linear-gradient(120deg,#c4b5fd 0%,#8b5cf6 45%,#6d28d9 100%);
+  }
+  .stats::before,.stats::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+  .stats::before{width:220px;height:220px;right:-70px;top:-90px}
+  .stats::after{width:150px;height:150px;right:40px;bottom:-95px;background:rgba(255,255,255,.08)}
+  .stats .label{font-size:13.5px;color:rgba(255,255,255,.85);position:relative;z-index:1}
+  .stats .total{font-size:46px;font-weight:900;line-height:1.1;color:#fff;position:relative;z-index:1}
+  .stats-row{display:flex;gap:26px;margin-top:10px;position:relative;z-index:1}
+  .stats-row .num{font-size:21px;font-weight:800;color:#fff}
+  .stats-row .cap{font-size:12.5px;color:rgba(255,255,255,.85)}
+
+  /* ===== Section titles ===== */
+  .sec-title{font-size:17px;font-weight:800;margin:6px 2px 13px;display:flex;align-items:center;gap:8px}
+  .sec-title .see-all{margin-left:auto;font-size:12.5px;color:var(--lilac2);font-weight:700}
+
+  /* ===== Kategori ===== */
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+  .cat{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px 6px 12px;
+    display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;transition:.15s;
+  }
+  .cat:active{transform:scale(.96)}
+  .cat .icon{font-size:29px;line-height:1.2;height:36px;display:grid;place-items:center}
+  .cat .name{font-size:12px;font-weight:700;line-height:1.15}
+  .cat .count{font-size:11px;color:var(--muted)}
+
+  /* ===== Dokumen cards ===== */
+  .doc-card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;padding:13px;
+    display:flex;gap:13px;align-items:center;width:100%;text-align:left;margin-bottom:10px;transition:.15s;
+  }
+  .doc-card:active{transform:scale(.985)}
+  .thumb{
+    width:56px;height:56px;flex:0 0 56px;border-radius:14px;display:grid;place-items:center;font-size:27px;
+    background:linear-gradient(145deg,#2b1f4a,#1e1738);border:1px solid var(--border);overflow:hidden;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .doc-info{flex:1;min-width:0}
+  .doc-info .t{font-size:14.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .doc-meta{font-size:12.5px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:rgba(196,181,253,.15);color:var(--lilac2)}
+  .badge.soon{background:rgba(250,204,21,.14);color:var(--yellow)}
+  .badge.danger{background:rgba(251,113,133,.15);color:var(--red)}
+  .badge.neutral{background:rgba(148,163,184,.16);color:#c9c2e0}
+  .chev{color:var(--muted);font-size:18px;flex:0 0 auto}
+
+  .empty{
+    text-align:center;padding:34px 20px;border:1.5px dashed var(--border);border-radius:18px;color:var(--muted);
+    font-size:13.5px;line-height:1.6;margin-bottom:14px;
+  }
+  .empty .big{font-size:38px;display:block;margin-bottom:8px}
+
+  /* ===== Views ===== */
+  .view{display:none;animation:fade .22s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ===== Search & filters ===== */
+  .searchbox{
+    display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:12px 14px;margin-bottom:12px;
+  }
+  .searchbox input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:14.5px;min-width:0}
+  .searchbox input::placeholder{color:#8d82b8}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin:0 -16px 6px;padding-left:16px;padding-right:16px}
+  .chip{
+    flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);
+    font-size:13px;font-weight:700;color:var(--muted);
+  }
+  .chip.on{background:linear-gradient(120deg,var(--lilac2),var(--lilac-dark));color:#fff;border-color:transparent}
+  .count-label{font-size:12.5px;color:var(--muted);margin:2px 2px 12px}
+
+  /* ===== Keluarga ===== */
+  .member-card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;
+    display:flex;gap:13px;align-items:center;width:100%;text-align:left;margin-bottom:10px;cursor:pointer;
+  }
+  .member-card:active{transform:scale(.985)}
+  .m-avatar-wrap{position:relative;flex:0 0 auto}
+  .m-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;color:#fff;overflow:hidden}
+  .m-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar-head{overflow:hidden}
+  .avatar-head img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-btn{
+    position:absolute;right:-5px;bottom:-5px;width:27px;height:27px;border-radius:50%;padding:0;
+    background:linear-gradient(140deg,var(--lilac2),var(--lilac-dark));border:2px solid #17102a;
+    font-size:13px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.4);z-index:2;
+  }
+  .photo-btn:active{transform:scale(.9)}
+  .photo-preview-wrap{display:flex;justify-content:center;margin:4px 0 18px}
+  .photo-big{width:104px;height:104px;flex:none;font-size:40px}
+  .member-photo-pick{display:flex;gap:12px;align-items:center}
+  .member-photo-pick .dropzone{flex:1}
+  .drive-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(61,47,102,.7)}
+  .drive-row:first-of-type{border-top:none;padding-top:2px}
+  .drive-avatar{width:44px;height:44px;flex:0 0 44px;font-size:17px}
+  .drive-info{flex:1;min-width:0}
+  .drive-info .n{font-size:14.5px;font-weight:800}
+  .drive-info .s{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5;word-break:break-word}
+  .drive-note{font-size:12.5px;color:var(--muted);line-height:1.65;background:rgba(139,92,246,.07);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:12px}
+  .member-card .n{font-size:15.5px;font-weight:800}
+  .member-card .r{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .member-card .dc{margin-left:auto;text-align:right;flex:0 0 auto}
+  .member-card .dc .num{font-size:17px;font-weight:900;color:var(--lilac2)}
+  .member-card .dc .cap{font-size:11px;color:var(--muted)}
+
+  /* ===== Atur ===== */
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
+  .panel h3{font-size:14.5px;font-weight:800;margin-bottom:6px}
+  .panel p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+  .panel p:last-child{margin-bottom:0}
+  .panel .row{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* ===== Buttons & forms ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;
+    font-size:14px;font-weight:800;transition:.15s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:linear-gradient(120deg,var(--lilac2),var(--lilac-dark));color:#fff;flex:1}
+  .btn-ghost{background:var(--card2);border:1px solid var(--border);color:var(--text)}
+  .btn-danger{background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.4);color:var(--red)}
+  .btn.block{width:100%;margin-bottom:10px}
+  .btn.sm{padding:9px 14px;font-size:13px;border-radius:11px}
+
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:12.5px;font-weight:750;color:var(--muted);margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;background:#17102a;border:1px solid var(--border);border-radius:13px;padding:12px 13px;
+    color:var(--text);font-size:14.5px;outline:none;color-scheme:dark;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lilac)}
+  .field textarea{resize:vertical;min-height:64px}
+  .field .hint{font-size:11.5px;color:#8d82b8;margin-top:5px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  input[type="file"]{display:none}
+  .dropzone{
+    border:1.5px dashed #5b4a8a;border-radius:14px;padding:16px;text-align:center;font-size:13px;color:var(--muted);
+    line-height:1.55;display:block;cursor:pointer;background:rgba(139,92,246,.05);
+  }
+  .dropzone b{color:var(--lilac2)}
+
+  /* ===== Bottom nav ===== */
+  .bottomnav{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);
+    background:rgba(20,14,38,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);
+    display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:50;
+  }
+  @media(min-width:600px){.bottomnav{bottom:22px;border-radius:0 0 28px 28px;border-left:1px solid var(--border);border-right:1px solid var(--border)}}
+  .navbtn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#9a8bc4;padding:4px 0}
+  .navbtn .ic{font-size:21px;line-height:1}
+  .navbtn.on{color:var(--lilac2)}
+  .fab-wrap{display:flex;justify-content:center}
+  .fab{
+    width:58px;height:58px;border-radius:20px;margin-top:-26px;display:grid;place-items:center;font-size:30px;color:#fff;
+    background:linear-gradient(140deg,var(--lilac2),var(--lilac-dark));box-shadow:0 12px 26px rgba(139,92,246,.45);
+    border:3px solid var(--bg);
+  }
+  .fab:active{transform:scale(.93)}
+
+  /* ===== Modal / sheet ===== */
+  .overlay{
+    position:fixed;inset:0;background:rgba(2,10,10,.72);z-index:100;display:none;align-items:flex-end;justify-content:center;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    width:min(430px,100%);max-height:93dvh;overflow-y:auto;background:#1b1433;border:1px solid var(--border);
+    border-radius:26px 26px 0 0;padding:10px 18px 26px;animation:up .25s ease;
+  }
+  @media(min-width:600px){.sheet{border-radius:26px;margin-bottom:22px}}
+  @keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+  .grab{width:44px;height:5px;border-radius:99px;background:#4c3a75;margin:4px auto 14px}
+  .sheet h2{font-size:18px;font-weight:900;margin-bottom:4px}
+  .sheet .sub{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+  .sheet-actions{display:flex;gap:10px;margin-top:18px}
+  #detailOverlay .sheet-actions .btn{padding:12px 11px;font-size:13.5px;white-space:nowrap}
+
+  .detail-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+  .detail-head .thumb{width:68px;height:68px;flex-basis:68px;font-size:34px;border-radius:18px}
+  .kv{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(61,47,102,.6);font-size:13.5px}
+  .kv .k{color:var(--muted);flex:0 0 auto}
+  .kv .v{text-align:right;font-weight:700;word-break:break-word}
+  .file-preview{
+    margin-top:15px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#17102a;
+    padding:16px;text-align:center;font-size:13px;color:var(--muted);line-height:1.6;
+  }
+  .file-preview img{width:100%;max-height:280px;object-fit:contain;border-radius:10px;margin-bottom:10px}
+
+  .toast{
+    position:fixed;left:50%;transform:translate(-50%,20px);bottom:104px;z-index:200;opacity:0;pointer-events:none;
+    background:#4c1d95;color:#fff;border:1px solid var(--lilac);padding:12px 18px;border-radius:14px;font-size:13.5px;font-weight:750;
+    box-shadow:0 14px 34px rgba(0,0,0,.5);transition:.25s;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== Gerbang Login / Daftar ===== */
+  #authGate{
+    position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto;
+    background:radial-gradient(700px 420px at 50% 0%, rgba(139,92,246,.22), transparent 60%),
+      radial-gradient(600px 380px at 85% 100%, rgba(236,72,153,.10), transparent 60%), #0d0918;
+  }
+  .auth-card{
+    width:min(430px,100%);background:#1b1433;border:1px solid var(--border);border-radius:26px;
+    padding:22px 22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.55);margin:auto;
+  }
+  .auth-logo{width:50px;height:50px;margin:0 auto 10px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--lilac2),var(--lilac-dark));box-shadow:0 10px 24px rgba(139,92,246,.35)}
+  .auth-card h1{font-size:21px;font-weight:900;text-align:center}
+  .auth-card .auth-sub{text-align:center;font-size:12.5px;color:var(--muted);line-height:1.55;margin:6px 0 14px}
+  #authGate .field{margin-bottom:10px}
+  .google-btn-wrap{display:flex;justify-content:center;min-height:44px;margin-bottom:4px}
+  .auth-divider{display:flex;align-items:center;gap:12px;color:#8d82b8;font-size:12px;margin:14px 0}
+  .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--border)}
+  .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#17102a;border:1px solid var(--border);border-radius:14px;padding:4px;margin-bottom:16px}
+  .auth-tab{padding:10px;border-radius:10px;font-size:14px;font-weight:800;color:var(--muted);transition:.15s}
+  .auth-tab.on{background:linear-gradient(120deg,var(--lilac2),var(--lilac-dark));color:#fff}
+  .confirm-box{border:1px solid var(--border);background:#17102a;border-radius:14px;padding:12px 14px}
+  .confirm-box .q{font-size:13.5px;font-weight:800;margin-bottom:10px}
+  .confirm-opts{display:flex;gap:10px}
+  .confirm-opt{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);
+    border-radius:11px;padding:10px;font-size:14px;font-weight:750;cursor:pointer;color:var(--muted);
+  }
+  .confirm-opt input{accent-color:var(--lilac);width:16px;height:16px}
+  .confirm-opt:has(input:checked){border-color:var(--lilac);color:var(--text);background:rgba(139,92,246,.12)}
+  .kepala-note{font-size:12.5px;line-height:1.6;margin:10px 2px 0;color:var(--muted)}
+  .kepala-note.ok{color:var(--lilac2)}
+  .kepala-note.no{color:var(--yellow)}
+  #registerBtn:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.4)}
+  .auth-foot{text-align:center;font-size:11.5px;color:#7a6fa3;line-height:1.6;margin-top:16px}
+
+  /* ===== Sidebar desktop (tersembunyi di HP) ===== */
+  .sidenav{display:none}
+
+  /* ================= DESKTOP / LAYAR LEBAR (horizontal) ================= */
+  @media(min-width:768px){
+    .shell{display:flex;align-items:flex-start;gap:20px;max-width:1440px;margin:24px auto;padding:0 24px}
+    .bottomnav{display:none!important}
+    .sidenav{
+      display:flex;flex-direction:column;gap:6px;width:272px;flex:0 0 272px;position:sticky;top:24px;
+      height:calc(100dvh - 48px);background:linear-gradient(180deg,#17102a,#081a19);
+      border:1px solid var(--border);border-radius:24px;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+    }
+    .side-brand{display:flex;gap:12px;align-items:center;padding:2px 4px 18px;border-bottom:1px solid var(--border);margin-bottom:14px}
+    .side-brand .logo{width:48px;height:48px;flex-basis:48px}
+    .side-brand h1{font-size:18px;font-weight:800;line-height:1.2}
+    .side-brand p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+    .side-label{font-size:11px;font-weight:800;letter-spacing:.12em;color:#8d82b8;text-transform:uppercase;padding:6px 12px 4px}
+    .sidenavbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:14px;font-size:15px;font-weight:750;color:var(--muted);transition:.15s}
+    .sidenavbtn .ic{font-size:20px;width:24px;text-align:center;flex:0 0 24px}
+    .sidenavbtn:hover{background:rgba(196,181,253,.08);color:var(--text)}
+    .sidenavbtn.on{background:linear-gradient(120deg,rgba(196,181,253,.22),rgba(124,58,237,.20));color:var(--lilac2)}
+    .side-add{margin:16px 0 6px;width:100%;flex:0 0 auto}
+    .side-foot{margin-top:auto;border-top:1px solid var(--border);padding:16px 6px 2px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+    .side-foot b{color:var(--text)}
+
+    .app{flex:1;min-width:0;max-width:none;width:auto;margin:0;min-height:calc(100dvh - 48px);border-radius:24px;padding:28px 34px 40px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+    .topbar{padding:2px 2px 20px;border-bottom:1px solid var(--border);margin-bottom:22px}
+    .topbar h1{font-size:24px}
+    .topbar p{font-size:13.5px}
+    .banner{font-size:13.5px;margin-bottom:20px}
+
+    /* Statistik horizontal */
+    .stats{display:flex;align-items:center;gap:44px;padding:26px 32px;margin-bottom:26px}
+    .stats .label{font-size:15px;line-height:1.45;max-width:135px}
+    .stats .total{font-size:68px;line-height:1}
+    .stats-row{margin-top:0;gap:46px;border-left:1px solid rgba(255,255,255,.35);padding-left:46px}
+    .stats-row .num{font-size:28px}
+    .stats-row .cap{font-size:13px}
+
+    .sec-title{font-size:19px;margin-bottom:15px}
+
+    /* Kategori: 8 sejajar dalam satu baris */
+    .cat-grid{grid-template-columns:repeat(8,1fr);gap:14px;margin-bottom:28px}
+    .cat{padding:20px 8px 15px;border-radius:18px}
+    .cat:hover{border-color:var(--lilac);transform:translateY(-3px)}
+    .cat .name{font-size:13px}
+
+    /* Daftar dokumen & anggota: grid multi-kolom */
+    #expiringList,#recentList,#docList,#memberList{
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-bottom:14px;
+    }
+    #expiringList .doc-card,#recentList .doc-card,#docList .doc-card,#memberList .member-card{margin-bottom:0}
+    #expiringList .empty,#recentList .empty,#docList .empty,#memberList .empty{grid-column:1/-1;margin-bottom:0}
+    .doc-card:hover,.member-card:hover{border-color:var(--lilac);transform:translateY(-2px)}
+    .doc-card .t{white-space:normal}
+
+    /* Halaman Dokumen */
+    .searchbox{max-width:620px}
+    .chips{flex-wrap:wrap;overflow:visible;margin:0 0 6px;padding-left:0;padding-right:0}
+    #view-dokumen .field{max-width:340px}
+    #view-dokumen>.btn.block,#view-keluarga>.btn.block{width:auto}
+
+    /* Halaman Atur: panel berdampingan */
+    #view-atur.active{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    #view-atur .panel{margin-bottom:0}
+    #view-atur h2.sec-title,#view-atur>p{grid-column:1/-1}
+
+    /* Modal jadi dialog tengah di desktop */
+    .overlay{align-items:center;padding:24px}
+    .sheet{width:min(680px,100%);max-height:92dvh;border-radius:24px;padding:24px 26px 26px;margin-bottom:0}
+    .grab{display:none}
+    .toast{bottom:30px}
+  }
+
+  /* Desktop kecil / tablet landscape (768–979px): sidebar lebih ramping */
+  @media(min-width:768px) and (max-width:979px){
+    .shell{gap:16px;margin:16px auto;padding:0 16px}
+    .sidenav{width:228px;flex-basis:228px;top:16px;height:calc(100dvh - 32px);padding:18px 14px}
+    .side-brand h1{font-size:16px}
+    .sidenavbtn{padding:11px 12px;font-size:14px}
+    .app{min-height:calc(100dvh - 32px);padding:22px;border-radius:20px}
+    .stats{gap:24px;padding:20px 22px}
+    .stats .label{font-size:13px;max-width:105px}
+    .stats .total{font-size:52px}
+    .stats-row{gap:24px;padding-left:24px}
+    .stats-row .num{font-size:22px}
+    .cat-grid{grid-template-columns:repeat(4,1fr)}
+    #expiringList,#recentList,#docList,#memberList{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  }
+
+  /* ===== Desktop: Beranda pas satu layar, tanpa scroll vertikal ===== */
+  @media(min-width:768px){
+    body{padding-top:16px}
+    .shell{height:calc(100dvh - 32px);margin:0 auto 16px}
+    .sidenav{top:16px;height:calc(100dvh - 32px)}
+    .app{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:20px 28px 22px}
+    .topbar{flex:0 0 auto;padding:0 2px 12px;margin-bottom:14px}
+    .topbar .logo{width:42px;height:42px;flex-basis:42px;font-size:21px}
+    .avatar-head{width:38px;height:38px;flex-basis:38px}
+    .app>.view.active{flex:1 1 auto;min-height:0;overflow-y:auto}
+    #view-beranda.active{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+    #view-beranda .banner{flex:0 0 auto;margin-bottom:0;padding:9px 34px 9px 12px;font-size:12.5px}
+    #view-beranda .stats{flex:0 0 auto;margin-bottom:0;padding:16px 26px}
+    #view-beranda .stats .total{font-size:54px}
+    #view-beranda .sec-title{flex:0 0 auto;margin:0}
+    #view-beranda .cat-grid{flex:0 0 auto;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:0}
+    #view-beranda .cat{padding:11px 4px 9px;gap:3px}
+    #view-beranda .cat .icon{font-size:23px;height:28px}
+    #view-beranda .cat .name{font-size:11px}
+    #view-beranda .cat .count{font-size:10.5px}
+    .home-lower{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .home-col{display:flex;flex-direction:column;min-height:0;min-width:0}
+    .home-col .sec-title{margin-bottom:10px}
+    #expiringList,#recentList{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:0;align-content:start}
+    #view-beranda .doc-card{padding:8px 11px}
+    #view-beranda .thumb{width:42px;height:42px;flex-basis:42px;font-size:21px;border-radius:11px}
+    #view-beranda .doc-info .t{font-size:13.5px}
+    #view-beranda .doc-meta{font-size:11.5px}
+  }
+  /* Desktop kecil (768–979px): banner satu baris agar muat */
+  @media(min-width:768px) and (max-width:979px){
+    .banner-extra{display:none}
+    #view-beranda .stats{padding:13px 20px}
+    #view-beranda .stats .total{font-size:44px}
+    #view-beranda .stats-row .num{font-size:20px}
+    #view-beranda .cat .name{font-size:10px}
+  }
+  /* Layar pendek: lebih ringkas lagi, kartu ke-3 disembunyikan (tetap ada di menu Dokumen) */
+  @media(min-width:768px) and (max-height:720px){
+    .banner-extra{display:none}
+    .app{padding:16px 24px 18px}
+    .topbar{padding-bottom:10px;margin-bottom:10px}
+    #view-beranda.active{gap:8px}
+    #view-beranda .banner{padding:7px 32px 7px 11px}
+    #view-beranda .stats{padding:12px 20px}
+    #view-beranda .stats .total{font-size:42px}
+    #view-beranda .cat{padding:8px 4px 7px}
+    #view-beranda .cat .icon{font-size:20px;height:24px}
+    #expiringList .doc-card:nth-child(3),#recentList .doc-card:nth-child(3){display:none}
+    #view-beranda .thumb{width:38px;height:38px;flex-basis:38px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===== SIDEBAR (desktop saja) ===== -->
+  <aside class="sidenav" aria-label="Navigasi utama">
+    <div class="side-brand">
+      <div class="logo">🗂️</div>
+      <div>
+        <h1 class="js-appname">Arsip Keluarga</h1>
+        <p class="js-subtitle">Dokumen Keluarga · Google Drive</p>
+      </div>
+    </div>
+    <div class="side-label">Menu</div>
+    <button class="sidenavbtn on" data-nav="beranda" onclick="goView('beranda')"><span class="ic">⌂</span>Beranda</button>
+    <button class="sidenavbtn" data-nav="dokumen" onclick="goView('dokumen')"><span class="ic">🗎</span>Dokumen</button>
+    <button class="sidenavbtn" data-nav="keluarga" onclick="goView('keluarga')"><span class="ic">👥</span>Keluarga</button>
+    <button class="sidenavbtn" data-nav="atur" onclick="goView('atur')"><span class="ic">⚙️</span>Atur</button>
+    <button class="btn btn-primary side-add" onclick="openDocForm()">＋ Tambah Dokumen</button>
+    <div class="side-foot">
+      👨‍👩‍👧‍👦 <b id="sideMemberCount">6 anggota</b><br>
+      Keluarga Anda dicatat di sini
+    </div>
+  </aside>
+
+  <div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="topbar">
+    <div class="logo">🗂️</div>
+    <div>
+      <h1 id="appNameTitle">Arsip Keluarga</h1>
+      <p><span class="folder">📁</span><span id="appSubtitle">Dokumen Keluarga · Google Drive</span></p>
+    </div>
+    <div class="avatar-head" id="headAvatar">P</div>
+  </header>
+
+  <!-- ===== BERANDA ===== -->
+  <section class="view active" id="view-beranda">
+    <div class="banner" id="demoBanner">
+      <span class="warn">⚠️</span>
+      <div><b>Penyimpanan lokal</b> — data &amp; file disimpan di browser/perangkat ini. <span class="banner-extra">Hubungkan Google Drive (menu Keluarga, khusus Ayah &amp; Ibu) agar tersimpan di cloud keluarga.</span></div>
+      <button class="close" onclick="dismissBanner()" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="stats">
+      <div class="label">Total dokumen tersimpan</div>
+      <div class="total" id="statTotal">0</div>
+      <div class="stats-row">
+        <div><div class="num" id="statMembers">0</div><div class="cap">anggota</div></div>
+        <div><div class="num" id="statPages">0</div><div class="cap">halaman</div></div>
+        <div><div class="num" id="statRenew">0</div><div class="cap">perlu diperbarui</div></div>
+      </div>
+    </div>
+
+    <h2 class="sec-title">Kategori</h2>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <div class="home-lower">
+      <div class="home-col">
+        <h2 class="sec-title">⏰ Segera kedaluwarsa</h2>
+        <div id="expiringList"></div>
+      </div>
+      <div class="home-col">
+        <h2 class="sec-title">Dokumen terbaru <button class="see-all" onclick="goView('dokumen')">Lihat semua →</button></h2>
+        <div id="recentList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOKUMEN ===== -->
+  <section class="view" id="view-dokumen">
+    <h2 class="sec-title" style="font-size:20px">📄 Semua Dokumen</h2>
+    <div class="searchbox">
+      <span>🔍</span>
+      <input id="searchInput" type="search" placeholder="Cari judul, nomor, keterangan…" oninput="onSearch(this.value)">
+    </div>
+    <div class="chips" id="catChips"></div>
+    <div class="field" style="margin-bottom:6px">
+      <select id="memberFilter" onchange="onMemberFilter(this.value)"></select>
+    </div>
+    <div class="count-label" id="docCountLabel"></div>
+    <div id="docList"></div>
+    <button class="btn btn-primary block" onclick="openDocForm()">＋ Tambah Dokumen Baru</button>
+  </section>
+
+  <!-- ===== KELUARGA ===== -->
+  <section class="view" id="view-keluarga">
+    <h2 class="sec-title" style="font-size:20px">👨‍👩‍👧‍👦 Anggota Keluarga</h2>
+    <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:-4px 2px 14px">Ketuk anggota untuk melihat dokumen miliknya, atau ketuk 📷 di pojok avatar untuk menambahkan foto profil. Total <b style="color:var(--text)" id="familyCountText">6 anggota</b> dalam arsip ini.</p>
+    <div id="memberList"></div>
+    <button class="btn btn-primary block" onclick="openMemberForm()">＋ Tambah Anggota</button>
+    <div class="panel" style="margin-top:6px">
+      <h3>☁️ Penyimpanan Google Drive</h3>
+      <p>Koneksi langsung ke Google Drive hanya tersedia untuk anggota berperan <b style="color:var(--text)">Ayah</b> dan <b style="color:var(--text)">Ibu</b> sebagai pemilik akun keluarga. Akun anak-anak tidak diberi opsi menghubungkan Drive.</p>
+      <div id="driveFamilyList"></div>
+    </div>
+    <div class="panel" style="margin-top:6px">
+      <h3>💡 Tips merapikan arsip</h3>
+      <p>1. Samakan nama file dengan pola <b style="color:var(--text)">Kategori – Nama Anggota</b>, misalnya “KTP – Nama Ayah”.<br>
+      2. Isi tanggal kedaluwarsa untuk Paspor &amp; Sertifikat agar muncul di pengingat.<br>
+      3. Pindai dokumen buram dengan mode “Dokumen” di Google Drive / Google Lens.</p>
+    </div>
+  </section>
+
+  <!-- ===== ATUR ===== -->
+  <section class="view" id="view-atur">
+    <h2 class="sec-title" style="font-size:20px">⚙️ Pengaturan</h2>
+
+    <div class="panel">
+      <h3>👤 Akun Saya</h3>
+      <div id="accountInfo"><p style="font-size:13px;color:var(--muted);line-height:1.6">Belum masuk.</p></div>
+      <button type="button" class="btn btn-danger block" id="logoutBtn" style="display:none;margin-top:12px;margin-bottom:0" onclick="logout()">🚪 Keluar dari Akun</button>
+    </div>
+
+    <div class="panel">
+      <h3>Profil Arsip</h3>
+      <p>Nama aplikasi dan keterangan yang tampil di bagian atas beranda.</p>
+      <div class="field"><label>Nama aplikasi</label><input id="setAppName" value="Arsip Keluarga"></div>
+      <div class="field"><label>Subjudul</label><input id="setSubtitle" value="Dokumen Keluarga · Google Drive"></div>
+      <button class="btn btn-primary block" onclick="saveSettings()">Simpan Profil</button>
+    </div>
+
+    <div class="panel">
+      <h3>☁️ Google Drive — Khusus Ayah &amp; Ibu</h3>
+      <p>Hanya anggota berperan <b style="color:var(--text)">Ayah</b> dan <b style="color:var(--text)">Ibu</b> yang dapat menghubungkan akun Google Drive keluarga. Anggota lain (anak-anak) tidak melihat opsi ini.</p>
+      <div id="driveSettingsList"></div>
+      <div class="field" style="margin-top:14px">
+        <label>Google Client ID (untuk koneksi asli)</label>
+        <input id="setGoogleClientId" placeholder="cth: 123456789012-xxxx.apps.googleusercontent.com">
+        <div class="hint">Buat di Google Cloud Console → APIs &amp; Services → Credentials → OAuth 2.0 Client ID (Web), lalu daftarkan alamat situs ini sebagai <i>Authorized JavaScript origin</i>. Tanpa Client ID, tombol Hubungkan berjalan sebagai <b>simulasi demo</b>. Token akses OAuth tidak disimpan di perangkat — hanya profil akunnya.</div>
+      </div>
+      <button class="btn btn-primary block" onclick="saveGoogleClientId()">💾 Simpan Client ID</button>
+    </div>
+
+    <div class="panel">
+      <h3>💾 Cadangan Data (JSON)</h3>
+      <p>Data tersimpan di <b style="color:var(--text)">localStorage</b> browser perangkat ini (± terbatas). Unduh cadangan secara berkala, atau pindahkan ke perangkat lain lewat Impor.</p>
+      <div class="row">
+        <button class="btn btn-ghost" onclick="exportData()">⬇ Export</button>
+        <label class="btn btn-ghost" for="importFile" style="cursor:pointer">⬆ Import</label>
+        <input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)">
+      </div>
+      <p style="margin-top:12px" id="storageInfo">—</p>
+    </div>
+
+    <div class="panel">
+      <h3>🗑️ Kosongkan Data</h3>
+      <p>Kembalikan aplikasi ke keadaan awal yang kosong (tanpa anggota &amp; dokumen), atau hapus seluruh dokumen saja.</p>
+      <div class="row">
+        <button class="btn btn-ghost" onclick="resetDemo()">↺ Reset ke Awal (Kosong)</button>
+        <button class="btn btn-danger" onclick="deleteAllDocs()">Hapus Semua Dokumen</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>🚀 Rencana Versi PWA</h3>
+      <p>☑ Beranda, kategori, pengingat kedaluwarsa, pencatatan lokal<br>
+      ☑ Koneksi Google Drive khusus Ayah &amp; Ibu (demo; asli via OAuth bila Client ID diisi)<br>
+      ☐ Upload file dokumen otomatis ke folder Drive “Arsip Keluarga”<br>
+      ☐ Daftar dokumen otomatis di Google Sheet keluarga<br>
+      ☐ Notifikasi “perlu diperbarui” via email / WhatsApp<br>
+      ☐ Dapat di-Install ke layar utama HP (Add to Home Screen)</p>
+    </div>
+
+    <p style="text-align:center;font-size:12px;color:#7a6fa3;margin-top:8px">Arsip Keluarga · simpan &amp; rapikan dokumen administrasi keluarga Anda 💚</p>
+  </section>
+
+</div><!-- /.app -->
+</div><!-- /.shell -->
+
+<!-- ===== BOTTOM NAV (HP saja, digantikan sidebar di desktop) ===== -->
+<nav class="bottomnav">
+  <button class="navbtn on" data-nav="beranda" onclick="goView('beranda')"><span class="ic">⌂</span>Beranda</button>
+  <button class="navbtn" data-nav="dokumen" onclick="goView('dokumen')"><span class="ic">🗎</span>Dokumen</button>
+  <div class="fab-wrap"><button class="fab" onclick="openDocForm()" aria-label="Tambah dokumen">＋</button></div>
+  <button class="navbtn" data-nav="keluarga" onclick="goView('keluarga')"><span class="ic">👥</span>Keluarga</button>
+  <button class="navbtn" data-nav="atur" onclick="goView('atur')"><span class="ic">⚙️</span>Atur</button>
+</nav>
+
+<!-- ===== MODAL DOKUMEN (tambah/edit) ===== -->
+<div class="overlay" id="docOverlay">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2 id="docFormTitle">Tambah Dokumen</h2>
+    <p class="sub">Isi data dokumen administrasi keluarga. Tanggal kedaluwarsa boleh dikosongkan untuk dokumen seumur hidup (KTP, KK, Akta, Ijazah).</p>
+    <form id="docForm" onsubmit="saveDoc(event)">
+      <div class="field"><label>Judul dokumen *</label><input id="fJudul" required placeholder="cth: KTP – Nama Anggota"></div>
+      <div class="two">
+        <div class="field"><label>Kategori</label><select id="fKategori"></select></div>
+        <div class="field"><label>Pemilik</label><select id="fPemilik" onchange="updateDriveOwnerNote()"></select></div>
+      </div>
+      <p id="driveOwnerNote" style="display:none;font-size:12px;line-height:1.55;color:var(--lilac2);margin:-4px 0 12px"></p>
+      <div class="two">
+        <div class="field"><label>Nomor dokumen</label><input id="fNomor" placeholder="NIK / No. Akta / No. Paspor…"></div>
+        <div class="field"><label>Jumlah halaman</label><input id="fHalaman" type="number" min="1" value="1"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label>Tanggal terbit</label><input id="fTerbit" type="date"></div>
+        <div class="field"><label>Kedaluwarsa (opsional)</label><input id="fKedaluwarsa" type="date"><div class="hint">Kosongkan = seumur hidup / tidak kedaluwarsa</div></div>
+      </div>
+      <div class="field"><label>Keterangan</label><textarea id="fKet" placeholder="Catatan tambahan…"></textarea></div>
+      <div class="field">
+        <label>File dokumen (demo: pratinjau saja)</label>
+        <label class="dropzone" for="fFile" id="fileLabel">📎 <b>Klik untuk memilih file</b><br>JPG / PNG / PDF hasil pindai dari HP</label>
+        <input type="file" id="fFile" accept="image/*,.pdf" onchange="onFilePicked(event)">
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeOverlay('docOverlay')">Batal</button>
+        <button type="submit" class="btn btn-primary">💾 Simpan Dokumen</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL DETAIL ===== -->
+<div class="overlay" id="detailOverlay">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div id="detailContent"></div>
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" onclick="closeOverlay('detailOverlay')">Tutup</button>
+      <button class="btn btn-danger" id="detailDeleteBtn" style="flex:0 0 auto">🗑 Hapus</button>
+      <button class="btn btn-ghost" id="detailDownloadBtn">⬇ Unduh</button>
+      <button class="btn btn-primary" id="detailEditBtn">✎ Edit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL ANGGOTA ===== -->
+<div class="overlay" id="memberOverlay">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2>Tambah Anggota Keluarga</h2>
+    <p class="sub">Anggota baru langsung bisa dipilih sebagai pemilik dokumen.</p>
+    <form onsubmit="saveMember(event)">
+      <div class="field"><label>Nama *</label><input id="mNama" required placeholder="cth: Nama lengkap anggota"></div>
+      <div class="field"><label>Peran dalam keluarga *</label><input id="mPeran" required placeholder="cth: Ayah / Ibu / Anak Pertama"></div>
+      <div class="field">
+        <label>Foto profil (opsional)</label>
+        <div class="member-photo-pick">
+          <span class="m-avatar" id="memberPhotoPreview" style="background:#4c3a75">👤</span>
+          <label class="dropzone" for="memberPhotoFile" id="memberPhotoLabel">📷 <b>Klik untuk memilih foto</b><br>Tampil bundar seperti avatar</label>
+        </div>
+        <input type="file" id="memberPhotoFile" accept="image/*" onchange="onMemberPhotoPicked(event)">
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeOverlay('memberOverlay')">Batal</button>
+        <button type="submit" class="btn btn-primary">👥 Simpan Anggota</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL FOTO PROFIL ANGGOTA ===== -->
+<div class="overlay" id="photoOverlay">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2>📷 Foto Profil</h2>
+    <p class="sub" id="photoSub">Pilih foto untuk anggota ini.</p>
+    <div class="photo-preview-wrap">
+      <span class="m-avatar photo-big" id="photoPreview">?</span>
+    </div>
+    <label class="btn btn-primary block" for="photoFile">📷 Pilih Foto Baru</label>
+    <input type="file" id="photoFile" accept="image/*" onchange="onPhotoPicked(event)">
+    <button type="button" class="btn btn-danger block" id="photoDeleteBtn" onclick="deleteMemberPhoto()">🗑 Hapus Foto Profil</button>
+    <button type="button" class="btn btn-ghost block" onclick="closeOverlay('photoOverlay')">Batal</button>
+  </div>
+</div>
+
+<!-- ===== MODAL GOOGLE DRIVE (khusus Ayah & Ibu) ===== -->
+<div class="overlay" id="driveOverlay">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2>☁️ Hubungkan Google Drive</h2>
+    <p class="sub" id="driveModalSub">Penyimpanan dokumen keluarga.</p>
+    <div id="driveModalBody"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" onclick="closeOverlay('driveOverlay')">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GERBANG LOGIN / DAFTAR ===== -->
+<div id="authGate">
+  <div class="auth-card">
+    <div class="auth-logo">🗂️</div>
+    <h1>Arsip Keluarga</h1>
+    <p class="auth-sub">Masuk dengan akun Google Anda, atau daftar dulu sebagai kepala keluarga.</p>
+
+    <div class="google-btn-wrap" id="googleBtnWrap"></div>
+    <div id="googleDemoWrap" style="display:none">
+      <div class="field"><label>Email Google</label><input id="googleEmailInput" type="email" placeholder="nama@gmail.com" autocomplete="email"></div>
+      <button type="button" class="btn btn-ghost block" onclick="demoGoogleAuth()">🔐 Masuk dengan Google</button>
+      <p style="font-size:11.5px;color:#8d82b8;line-height:1.6;text-align:center;margin-bottom:4px">Mode demo: tombol Google asli aktif setelah Client ID diisi (konstanta <b>GOOGLE_CLIENT_ID</b> di kode, atau menu Atur setelah masuk).</p>
+    </div>
+
+    <div class="auth-divider"><span>atau manual</span></div>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab on" id="tabMasuk" onclick="switchAuthTab('masuk')">Masuk</button>
+      <button type="button" class="auth-tab" id="tabDaftar" onclick="switchAuthTab('daftar')">Daftar</button>
+    </div>
+
+    <form id="loginFormPane" onsubmit="loginManual(event)">
+      <div class="field"><label>Email terdaftar</label><input id="loginEmail" type="email" required placeholder="nama@email.com" autocomplete="email"></div>
+      <button type="submit" class="btn btn-primary block">🚪 Masuk</button>
+      <p style="font-size:12px;color:var(--muted);line-height:1.6;text-align:center">Belum punya akun? Beralih ke tab <b style="color:var(--text)">Daftar</b> — pendaftaran dibuka untuk kepala keluarga.</p>
+    </form>
+
+    <form id="registerFormPane" style="display:none" onsubmit="registerAccount(event)">
+      <div class="field"><label>Nama lengkap *</label><input id="regNama" required placeholder="cth: Nama lengkap Anda" autocomplete="name"></div>
+      <div class="field"><label>Email *</label><input id="regEmail" type="email" required placeholder="nama@email.com" autocomplete="email"></div>
+      <div class="field">
+        <label>Peran dalam keluarga *</label>
+        <select id="regPeran">
+          <option value="Ayah">Ayah</option>
+          <option value="Ibu">Ibu</option>
+          <option value="Anak">Anak</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="confirm-box">
+          <div class="q">❓ Apakah Anda kepala keluarga?</div>
+          <div class="confirm-opts">
+            <label class="confirm-opt"><input type="radio" name="kepalaConfirm" value="ya" onchange="onKepalaConfirmChange()"> Ya</label>
+            <label class="confirm-opt"><input type="radio" name="kepalaConfirm" value="bukan" onchange="onKepalaConfirmChange()"> Bukan</label>
+          </div>
+          <p class="kepala-note" id="kepalaNote">Pilih “Ya” untuk mengaktifkan tombol Daftar. Akun hanya boleh dibuat oleh kepala keluarga.</p>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary block" id="registerBtn" disabled>📝 Daftar sebagai Kepala Keluarga</button>
+    </form>
+
+    <p class="auth-foot">Data akun tersimpan di perangkat/server aplikasi ini (mode demo).<br>Gunakan login Google asli (Client ID terisi) untuk identitas yang terverifikasi.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA & KONSTANTA ================= */
+const CATS = [
+  {id:'ktp',        label:'KTP',            icon:'🪪'},
+  {id:'kk',         label:'Kartu Keluarga', icon:'👨‍👩‍👧‍👦'},
+  {id:'akta',       label:'Akta',           icon:'📜'},
+  {id:'ijazah',     label:'Ijazah',         icon:'🎓'},
+  {id:'piagam',     label:'Piagam',         icon:'🏅'},
+  {id:'sertifikat', label:'Sertifikat',     icon:'📄'},
+  {id:'paspor',     label:'Paspor',         icon:'🛂'},
+  {id:'lainnya',    label:'Lainnya',        icon:'📁'},
+];
+const PALETTE = ['#ec4899','#a855f7','#3b82f6','#8b5cf6','#f59e0b','#22c55e','#f43f5e','#6366f1','#d946ef'];
+const LS_KEY = 'arsipKeluargaV2'; /* V2 = fresh, tanpa data contoh */
+
+function isoOffset(days){
+  const d = new Date(); d.setDate(d.getDate() + days);
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+}
+function uid(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function seedData(){
+  /* Aplikasi fresh: mulai dari kosong, tanpa anggota/dokumen contoh.
+     Pengguna menambahkan keluarganya sendiri lewat menu Keluarga. */
+  return { members: [], docs: [], users: [], driveAccounts: {}, settings: { appName: 'Arsip Keluarga', subtitle: 'Dokumen Keluarga', bannerDismissed: false, googleClientId: '' } };
+}
+
+/* ================= STATE ================= */
+let state = loadState();
+let filterCat = 'semua';
+let filterMember = 'semua';
+let searchQ = '';
+let editingId = null;
+let pendingFile = { name:'', data:'' };
+let detailId = null;
+let photoTargetId = null;
+let pendingMemberFoto = '';
+let driveTargetId = null;
+const driveTokens = {}; /* token OAuth hanya di memori, tidak disimpan */
+let gisPromise = null;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      const p = JSON.parse(raw);
+      if(p && Array.isArray(p.docs) && Array.isArray(p.members)){
+        if(!p.driveAccounts || typeof p.driveAccounts !== 'object') p.driveAccounts = {};
+        if(!Array.isArray(p.users)) p.users = [];
+        if(!p.settings || typeof p.settings !== 'object') p.settings = { appName:'Arsip Keluarga', subtitle:'Dokumen Keluarga · Google Drive', bannerDismissed:false, googleClientId:'' };
+        if(p.settings.googleClientId === undefined) p.settings.googleClientId = '';
+        return p;
+      }
+    }
+  }catch(e){}
+  return seedData();
+}
+function saveState(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch(e){ toast('⚠️ Penyimpanan penuh — file besar tidak disimpan. Pakai Export JSON.'); }
+}
+
+/* ================= HELPER ================= */
+const $ = id => document.getElementById(id);
+const catById = id => CATS.find(c => c.id === id) || CATS[CATS.length-1];
+const memberById = id => state.members.find(m => m.id === id) || null;
+function memberColor(id){
+  const i = state.members.findIndex(m => m.id === id);
+  return PALETTE[(i < 0 ? 0 : i) % PALETTE.length];
+}
+function daysUntil(iso){
+  if(!iso) return null;
+  const now = new Date(); now.setHours(0,0,0,0);
+  const t = new Date(iso + 'T00:00:00');
+  return Math.round((t - now) / 86400000);
+}
+function expiryInfo(doc){
+  const d = daysUntil(doc.kedaluwarsa);
+  if(d === null) return { days:null, label:'Seumur hidup', cls:'neutral' };
+  if(d < 0)  return { days:d, label:'⚠️ Sudah kedaluwarsa (' + Math.abs(d) + ' hari lalu)', cls:'danger' };
+  if(d === 0) return { days:d, label:'Habis hari ini!', cls:'danger' };
+  if(d <= 30) return { days:d, label:'Habis ' + d + ' hari lagi', cls:'danger' };
+  if(d <= 90) return { days:d, label:'Habis ' + d + ' hari lagi', cls:'soon' };
+  return { days:d, label:'Aman · habis ' + d + ' hari lagi', cls:'ok' };
+}
+function fmtDate(iso){
+  if(!iso) return '—';
+  const t = new Date(iso + 'T00:00:00');
+  return isNaN(t) ? iso : t.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'});
+}
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ================= NAVIGASI ================= */
+function goView(name){
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function dismissBanner(){ state.settings.bannerDismissed = true; saveState(); $('demoBanner').style.display = 'none'; }
+
+/* ================= RENDER ================= */
+function docCardHTML(doc, showBadge){
+  const cat = catById(doc.kategori);
+  const mem = memberById(doc.pemilikId);
+  const ex = expiryInfo(doc);
+  const thumb = doc.fileData
+    ? '<img src="' + doc.fileData + '" alt="">'
+    : esc(cat.icon);
+  return '<button class="doc-card" onclick="openDetail(\'' + doc.id + '\')">' +
+    '<span class="thumb">' + thumb + '</span>' +
+    '<span class="doc-info">' +
+      '<span class="t">' + esc(doc.judul) + '</span>' +
+      '<span class="doc-meta">🗂 ' + esc(cat.label) + (mem ? ' · 👤 ' + esc(mem.nama) : '') +
+        (showBadge && doc.kedaluwarsa ? ' · <span class="badge ' + ex.cls + '">' + esc(ex.label) + '</span>' : '') +
+      '</span>' +
+    '</span><span class="chev">›</span></button>';
+}
+
+function renderAll(){
+  /* header */
+  $('appNameTitle').textContent = state.settings.appName || 'Arsip Keluarga';
+  $('appSubtitle').textContent = state.settings.subtitle || 'Dokumen Keluarga · Google Drive';
+  document.querySelectorAll('.js-appname').forEach(el => el.textContent = state.settings.appName || 'Arsip Keluarga');
+  document.querySelectorAll('.js-subtitle').forEach(el => el.textContent = state.settings.subtitle || 'Dokumen Keluarga · Google Drive');
+  const sideCount = $('sideMemberCount');
+  if(sideCount) sideCount.textContent = state.members.length + ' anggota';
+  const first = state.members[0];
+  $('headAvatar').innerHTML = first && first.foto
+    ? '<img src="' + first.foto + '" alt="Foto ' + esc(first.nama) + '">'
+    : (first ? esc(first.nama.trim().charAt(0).toUpperCase()) : 'A');
+  $('headAvatar').style.background = first ? memberColor(first.id) : '#ec4899';
+  $('demoBanner').style.display = state.settings.bannerDismissed ? 'none' : '';
+
+  /* stats */
+  const totalPages = state.docs.reduce((s,d) => s + (parseInt(d.halaman,10) || 1), 0);
+  const needRenew = state.docs.filter(d => { const e = expiryInfo(d); return e.days !== null && e.days <= 90; }).length;
+  $('statTotal').textContent = state.docs.length;
+  $('statMembers').textContent = state.members.length;
+  $('statPages').textContent = totalPages;
+  $('statRenew').textContent = needRenew;
+
+  /* kategori */
+  $('catGrid').innerHTML = CATS.map(c => {
+    const n = state.docs.filter(d => d.kategori === c.id).length;
+    return '<button class="cat" onclick="pickCategory(\'' + c.id + '\')">' +
+      '<span class="icon">' + c.icon + '</span><span class="name">' + esc(c.label) + '</span>' +
+      '<span class="count">' + n + ' dok</span></button>';
+  }).join('');
+
+  /* segera kedaluwarsa */
+  const expiring = state.docs
+    .filter(d => { const e = expiryInfo(d); return e.days !== null && e.days <= 180; })
+    .sort((a,b) => expiryInfo(a).days - expiryInfo(b).days)
+    .slice(0,3);
+  $('expiringList').innerHTML = expiring.length
+    ? expiring.map(d => docCardHTML(d, true)).join('')
+    : '<div class="empty"><span class="big">🎉</span>Semua dokumen aman. Tidak ada yang kedaluwarsa dalam 6 bulan ke depan.</div>';
+
+  /* terbaru */
+  const recent = [...state.docs].sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,3);
+  $('recentList').innerHTML = recent.length
+    ? recent.map(d => docCardHTML(d, false)).join('')
+    : '<div class="empty"><span class="big">📭</span>Belum ada dokumen.<br>Ketuk tombol <b>＋</b> di bawah untuk menambah dokumen pertama keluarga.</div>';
+
+  renderChips();
+  renderDocs();
+  renderMembers();
+  renderMemberOptions();
+  renderStorageInfo();
+  renderDrive();
+}
+
+function renderChips(){
+  const all = [{id:'semua', label:'Semua', icon:'✦'}].concat(CATS);
+  $('catChips').innerHTML = all.map(c =>
+    '<button class="chip' + (filterCat === c.id ? ' on' : '') + '" onclick="pickCategory(\'' + c.id + '\')">' +
+    (c.icon ? c.icon + ' ' : '') + esc(c.label) + '</button>').join('');
+}
+
+function filteredDocs(){
+  const q = searchQ.trim().toLowerCase();
+  return state.docs.filter(d => {
+    if(filterCat !== 'semua' && d.kategori !== filterCat) return false;
+    if(filterMember !== 'semua' && d.pemilikId !== filterMember) return false;
+    if(q){
+      const mem = memberById(d.pemilikId);
+      const hay = (d.judul + ' ' + (d.nomor||'') + ' ' + (d.keterangan||'') + ' ' + catById(d.kategori).label + ' ' + (mem ? mem.nama : '')).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
+}
+
+function renderDocs(){
+  const list = filteredDocs();
+  $('docCountLabel').textContent = 'Menampilkan ' + list.length + ' dari ' + state.docs.length + ' dokumen';
+  $('docList').innerHTML = list.length
+    ? list.map(d => docCardHTML(d, true)).join('')
+    : '<div class="empty"><span class="big">🔎</span>Tidak ada dokumen yang cocok.<br>Coba ubah kata kunci / filter, atau tambah dokumen baru.</div>';
+}
+
+function renderMembers(){
+  $('familyCountText').textContent = state.members.length + ' anggota';
+  $('memberList').innerHTML = state.members.map(m => {
+    const n = state.docs.filter(d => d.pemilikId === m.id).length;
+    const avatarInner = m.foto
+      ? '<img src="' + m.foto + '" alt="Foto ' + esc(m.nama) + '">'
+      : esc(m.nama.trim().charAt(0).toUpperCase());
+    return '<div class="member-card" role="button" tabindex="0" onclick="pickMember(\'' + m.id + '\')" onkeydown="if(event.key===\'Enter\')pickMember(\'' + m.id + '\')">' +
+      '<span class="m-avatar-wrap">' +
+        '<span class="m-avatar" style="background:' + memberColor(m.id) + '">' + avatarInner + '</span>' +
+        '<button type="button" class="photo-btn" title="Tambah / ganti foto profil ' + esc(m.nama) + '" aria-label="Tambah foto profil ' + esc(m.nama) + '" onclick="event.stopPropagation();openPhotoEditor(\'' + m.id + '\')">📷</button>' +
+      '</span>' +
+      '<span><span class="n">' + esc(m.nama) + '</span><div class="r">' + esc(m.peran || 'Anggota keluarga') + '</div></span>' +
+      '<span class="dc"><div class="num">' + n + '</div><div class="cap">dokumen</div></span>' +
+      '<span class="chev">›</span></div>';
+  }).join('') || '<div class="empty"><span class="big">👥</span>Belum ada anggota keluarga.</div>';
+}
+
+function renderMemberOptions(){
+  const opts = '<option value="semua">Semua anggota</option>' + state.members.map(m =>
+    '<option value="' + m.id + '"' + (filterMember === m.id ? ' selected' : '') + '>' + esc(m.nama) + ' — ' + esc(m.peran || '') + '</option>').join('');
+  $('memberFilter').innerHTML = opts;
+
+  $('fPemilik').innerHTML = '<option value="">— Tanpa pemilik —</option>' + state.members.map(m =>
+    '<option value="' + m.id + '">' + esc(m.nama) + ' (' + esc(m.peran || '') + ')</option>').join('');
+
+  $('setAppName').value = state.settings.appName || 'Arsip Keluarga';
+  $('setSubtitle').value = state.settings.subtitle || '';
+  const gc = $('setGoogleClientId');
+  if(gc) gc.value = state.settings.googleClientId || '';
+}
+
+function renderStorageInfo(){
+  let size = 0;
+  try{ size = (localStorage.getItem(LS_KEY) || '').length; }catch(e){}
+  $('storageInfo').textContent = 'Ukuran data tersimpan: ±' + (size/1024).toFixed(1) + ' KB · ' +
+    state.docs.length + ' dokumen · ' + state.members.length + ' anggota.';
+}
+
+/* ================= FILTER EVENTS ================= */
+function pickCategory(id){ filterCat = id; renderChips(); renderDocs(); goView('dokumen'); }
+function pickMember(id){ filterMember = id; renderMemberOptions(); renderDocs(); goView('dokumen'); }
+function onMemberFilter(v){ filterMember = v; renderDocs(); }
+function onSearch(v){ searchQ = v; renderDocs(); }
+
+/* ================= FORM DOKUMEN ================= */
+function openDocForm(docId){
+  editingId = docId || null;
+  pendingFile = { name:'', data:'' };
+  $('docFormTitle').textContent = editingId ? 'Edit Dokumen' : 'Tambah Dokumen';
+  $('fKategori').innerHTML = CATS.map(c => '<option value="' + c.id + '">' + c.icon + ' ' + esc(c.label) + '</option>').join('');
+
+  if(editingId){
+    const d = state.docs.find(x => x.id === editingId);
+    if(!d) return;
+    $('fJudul').value = d.judul || '';
+    $('fKategori').value = d.kategori;
+    $('fPemilik').value = d.pemilikId || '';
+    $('fNomor').value = d.nomor || '';
+    $('fHalaman').value = d.halaman || 1;
+    $('fTerbit').value = d.terbit || '';
+    $('fKedaluwarsa').value = d.kedaluwarsa || '';
+    $('fKet').value = d.keterangan || '';
+    pendingFile = { name:d.fileName || '', data:d.fileData || '' };
+    $('fileLabel').innerHTML = pendingFile.name
+      ? '📎 <b>' + esc(pendingFile.name) + '</b><br>Ketuk untuk mengganti file'
+      : '📎 <b>Klik untuk memilih file</b><br>JPG / PNG / PDF hasil pindai dari HP';
+  }else{
+    $('docForm').reset();
+    $('fHalaman').value = 1;
+    $('fKategori').value = CATS[0].id;
+    if(filterMember && filterMember !== 'semua') $('fPemilik').value = filterMember;
+    $('fileLabel').innerHTML = '📎 <b>Klik untuk memilih file</b><br>JPG / PNG / PDF hasil pindai dari HP';
+  }
+  $('fFile').value = '';
+  updateDriveOwnerNote();
+  openOverlay('docOverlay');
+}
+
+function onFilePicked(ev){
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  pendingFile.name = file.name;
+  $('fileLabel').innerHTML = '📎 <b>' + esc(file.name) + '</b><br>Ketuk untuk mengganti file';
+  if(file.type.startsWith('image/') && file.size <= 1500000){
+    const r = new FileReader();
+    r.onload = () => { pendingFile.data = r.result; };
+    r.readAsDataURL(file);
+  }else{
+    pendingFile.data = '';
+    if(file.size > 1500000) toast('ℹ️ File besar — nama file saja yang disimpan (mode demo).');
+  }
+}
+
+function saveDoc(ev){
+  ev.preventDefault();
+  const data = {
+    judul: $('fJudul').value.trim(),
+    kategori: $('fKategori').value,
+    pemilikId: $('fPemilik').value,
+    nomor: $('fNomor').value.trim(),
+    halaman: parseInt($('fHalaman').value, 10) || 1,
+    terbit: $('fTerbit').value,
+    kedaluwarsa: $('fKedaluwarsa').value,
+    keterangan: $('fKet').value.trim(),
+    fileName: pendingFile.name,
+    fileData: pendingFile.data,
+  };
+  if(editingId){
+    const i = state.docs.findIndex(d => d.id === editingId);
+    if(i >= 0) state.docs[i] = Object.assign({}, state.docs[i], data);
+    toast('✅ Dokumen diperbarui');
+  }else{
+    data.id = uid('d');
+    data.createdAt = isoOffset(0);
+    state.docs.unshift(data);
+    toast('✅ Dokumen ditambahkan ke arsip');
+  }
+  saveState();
+  closeOverlay('docOverlay');
+  renderAll();
+  goView('dokumen');
+}
+
+/* ================= DETAIL ================= */
+function openDetail(id){
+  const d = state.docs.find(x => x.id === id);
+  if(!d) return;
+  detailId = id;
+  const cat = catById(d.kategori);
+  const mem = memberById(d.pemilikId);
+  const ex = expiryInfo(d);
+  const preview = d.fileData
+    ? '<img src="' + d.fileData + '" alt="Pratinjau dokumen">'
+    : '<div style="font-size:42px">' + cat.icon + '</div>';
+  $('detailContent').innerHTML =
+    '<div class="detail-head">' +
+      '<span class="thumb">' + (d.fileData ? '<img src="' + d.fileData + '" alt="">' : esc(cat.icon)) + '</span>' +
+      '<div><h2 style="margin-bottom:3px">' + esc(d.judul) + '</h2>' +
+      '<span class="badge ' + ex.cls + '">' + esc(ex.label) + '</span></div>' +
+    '</div>' +
+    '<div class="kv"><span class="k">Kategori</span><span class="v">' + cat.icon + ' ' + esc(cat.label) + '</span></div>' +
+    '<div class="kv"><span class="k">Pemilik</span><span class="v">' + (mem ? esc(mem.nama) + ' · ' + esc(mem.peran || '') : '—') + '</span></div>' +
+    '<div class="kv"><span class="k">Nomor dokumen</span><span class="v">' + esc(d.nomor || '—') + '</span></div>' +
+    '<div class="kv"><span class="k">Tanggal terbit</span><span class="v">' + fmtDate(d.terbit) + '</span></div>' +
+    '<div class="kv"><span class="k">Kedaluwarsa</span><span class="v">' + (d.kedaluwarsa ? fmtDate(d.kedaluwarsa) + ' (' + esc(ex.label) + ')' : 'Seumur hidup') + '</span></div>' +
+    '<div class="kv"><span class="k">Jumlah halaman</span><span class="v">' + (d.halaman || 1) + ' halaman</span></div>' +
+    (d.keterangan ? '<div class="kv"><span class="k">Keterangan</span><span class="v">' + esc(d.keterangan) + '</span></div>' : '') +
+    '<div class="kv"><span class="k">Ditambahkan</span><span class="v">' + fmtDate(d.createdAt) + '</span></div>' +
+    '<div class="file-preview">' + preview +
+      '<div>📄 ' + esc(d.fileName || 'Belum ada file (mode demo)') + '</div>' +
+      '<div style="font-size:11.5px;margin-top:4px">Di versi PWA, file ini dibuka dari Google Drive keluarga.</div>' +
+    '</div>';
+  $('detailEditBtn').onclick = () => { closeOverlay('detailOverlay'); openDocForm(id); };
+  $('detailDeleteBtn').onclick = () => deleteDoc(id);
+  $('detailDownloadBtn').onclick = () => downloadDocument(id);
+  openOverlay('detailOverlay');
+}
+
+function triggerDownload(href, name){
+  const a = document.createElement('a');
+  a.href = href;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+function safeFileName(s){
+  return (String(s || 'dokumen').replace(/[\\/:*?"<>|]/g, '-').trim()) || 'dokumen';
+}
+function downloadDocument(id){
+  const d = state.docs.find(x => x.id === id);
+  if(!d) return;
+  if(d.fileData){
+    triggerDownload(d.fileData, d.fileName || (safeFileName(d.judul) + '.jpg'));
+    toast('⬇ Mengunduh ' + (d.fileName || d.judul));
+    return;
+  }
+  /* File asli belum tersimpan di perangkat (data demo / PDF besar):
+     unduh ringkasan dokumennya sebagai .txt. */
+  const cat = catById(d.kategori);
+  const mem = memberById(d.pemilikId);
+  const ex = expiryInfo(d);
+  const lines = [
+    'ARSIP KELUARGA — RINGKASAN DOKUMEN',
+    '================================',
+    'Judul          : ' + d.judul,
+    'Kategori       : ' + cat.label,
+    'Pemilik        : ' + (mem ? mem.nama + ' (' + (mem.peran || '') + ')' : '-'),
+    'Nomor dokumen  : ' + (d.nomor || '-'),
+    'Tanggal terbit : ' + (d.terbit ? fmtDate(d.terbit) : '-'),
+    'Kedaluwarsa    : ' + (d.kedaluwarsa ? fmtDate(d.kedaluwarsa) + ' (' + ex.label + ')' : 'Seumur hidup'),
+    'Jumlah halaman : ' + (d.halaman || 1),
+    'Nama file      : ' + (d.fileName || '(belum ada file)'),
+    'Keterangan     : ' + (d.keterangan || '-'),
+    '',
+    'Catatan: file asli belum tersimpan di perangkat ini (mode demo).',
+  ];
+  const url = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+  triggerDownload(url, safeFileName(d.judul) + '.txt');
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast('⬇ Ringkasan dokumen diunduh (file asli belum tersimpan di perangkat)');
+}
+
+function deleteDoc(id){
+  const d = state.docs.find(x => x.id === id);
+  if(!d || !confirm('Hapus dokumen "' + d.judul + '" dari arsip?')) return;
+  state.docs = state.docs.filter(x => x.id !== id);
+  saveState();
+  closeOverlay('detailOverlay');
+  renderAll();
+  toast('🗑 Dokumen dihapus');
+}
+
+/* ================= ANGGOTA ================= */
+function openMemberForm(){
+  $('mNama').value = ''; $('mPeran').value = '';
+  pendingMemberFoto = '';
+  $('memberPhotoFile').value = '';
+  const prev = $('memberPhotoPreview');
+  prev.innerHTML = '👤'; prev.style.background = '#4c3a75';
+  $('memberPhotoLabel').innerHTML = '📷 <b>Klik untuk memilih foto</b><br>Tampil bundar seperti avatar';
+  openOverlay('memberOverlay');
+}
+function saveMember(ev){
+  ev.preventDefault();
+  const nama = $('mNama').value.trim();
+  const peran = $('mPeran').value.trim();
+  if(!nama) return;
+  state.members.push({ id:uid('m'), nama, peran, foto:pendingMemberFoto || '' });
+  pendingMemberFoto = '';
+  saveState();
+  closeOverlay('memberOverlay');
+  renderAll();
+  toast('👥 Anggota "' + nama + '" ditambahkan');
+}
+function onMemberPhotoPicked(ev){
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  processImageFile(file, data => {
+    pendingMemberFoto = data;
+    $('memberPhotoPreview').innerHTML = '<img src="' + data + '" alt="">';
+    $('memberPhotoLabel').innerHTML = '📷 <b>' + esc(file.name) + '</b><br>Ketuk untuk mengganti foto';
+  });
+}
+
+/* ================= FOTO PROFIL ================= */
+function processImageFile(file, cb){
+  if(!file.type.startsWith('image/')){ toast('⚠️ Pilih file gambar (JPG/PNG) ya.'); return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const max = 512;
+    const scale = Math.min(1, max / Math.max(img.width, img.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    cb(canvas.toDataURL('image/jpeg', 0.85));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('⚠️ Foto tidak bisa dibaca.'); };
+  img.src = url;
+}
+function openPhotoEditor(id){
+  const m = memberById(id);
+  if(!m) return;
+  photoTargetId = id;
+  $('photoSub').textContent = m.nama + ' · ' + (m.peran || 'Anggota keluarga') + ' — foto tampil bundar menggantikan huruf inisial.';
+  const prev = $('photoPreview');
+  prev.style.background = memberColor(m.id);
+  prev.innerHTML = m.foto ? '<img src="' + m.foto + '" alt="">' : esc(m.nama.trim().charAt(0).toUpperCase());
+  $('photoDeleteBtn').style.display = m.foto ? '' : 'none';
+  $('photoFile').value = '';
+  openOverlay('photoOverlay');
+}
+function onPhotoPicked(ev){
+  const file = ev.target.files && ev.target.files[0];
+  const m = memberById(photoTargetId);
+  if(!file || !m) return;
+  processImageFile(file, data => {
+    m.foto = data;
+    saveState();
+    renderAll();
+    closeOverlay('photoOverlay');
+    toast('📷 Foto profil ' + m.nama + ' disimpan');
+  });
+}
+function deleteMemberPhoto(){
+  const m = memberById(photoTargetId);
+  if(!m || !m.foto) return;
+  if(!confirm('Hapus foto profil ' + m.nama + '? Huruf inisial akan tampil lagi.')) return;
+  m.foto = '';
+  saveState();
+  renderAll();
+  closeOverlay('photoOverlay');
+  toast('🗑 Foto profil ' + m.nama + ' dihapus');
+}
+
+/* ================= GOOGLE DRIVE (khusus Ayah & Ibu) ================= */
+function isDriveEligible(m){
+  if(!m) return false;
+  return /ayah|ibu/i.test(m.peran || '');
+}
+function driveEligibleMembers(){ return state.members.filter(isDriveEligible); }
+function driveAccount(id){ return (state.driveAccounts && state.driveAccounts[id]) || null; }
+
+function driveRowHTML(m){
+  const acc = driveAccount(m.id);
+  const avatarInner = m.foto
+    ? '<img src="' + m.foto + '" alt="">'
+    : esc(m.nama.trim().charAt(0).toUpperCase());
+  const status = acc
+    ? '<span class="badge ok">✓ Terhubung' + (acc.mode === 'oauth' ? ' (Google asli)' : ' (demo)') + '</span>' +
+      '<div class="s">☁️ ' + esc(acc.email || acc.name || 'Google Drive') + (acc.connectedAt ? '<br>Tersambung ' + fmtDate(acc.connectedAt) : '') + '</div>'
+    : '<span class="badge neutral">Belum terhubung</span>';
+  const btn = acc
+    ? '<button type="button" class="btn btn-danger sm" onclick="disconnectDrive(\'' + m.id + '\')">Putuskan</button>'
+    : '<button type="button" class="btn btn-ghost sm" onclick="openDriveModal(\'' + m.id + '\')">☁️ Hubungkan</button>';
+  return '<div class="drive-row">' +
+    '<span class="m-avatar drive-avatar" style="background:' + memberColor(m.id) + '">' + avatarInner + '</span>' +
+    '<span class="drive-info"><span class="n">' + esc(m.nama) + '</span> <span class="s" style="display:inline">· ' + esc(m.peran || '') + '</span>' +
+    '<div class="s">' + status + '</div></span>' + btn + '</div>';
+}
+function renderDrive(){
+  let html = driveEligibleMembers().map(driveRowHTML).join('');
+  if(!html) html = '<p style="font-size:12.5px;color:var(--muted);line-height:1.6;padding:8px 0">Belum ada anggota berperan <b style="color:var(--text)">Ayah</b> / <b style="color:var(--text)">Ibu</b>. Tambahkan anggota keluarga dulu — hanya mereka yang bisa menghubungkan Google Drive.</p>';
+  const f = $('driveFamilyList'); if(f) f.innerHTML = html;
+  const s = $('driveSettingsList'); if(s) s.innerHTML = html;
+}
+function openDriveModal(id){
+  const m = memberById(id);
+  if(!m) return;
+  if(!isDriveEligible(m)){
+    toast('🔒 Google Drive hanya untuk Ayah & Ibu. Akun ' + m.nama + ' tidak dapat menghubungkan Drive.');
+    return;
+  }
+  driveTargetId = id;
+  $('driveModalSub').textContent = 'Untuk ' + m.nama + ' (' + (m.peran || '') + ') — penyimpanan dokumen keluarga di Google Drive miliknya sendiri.';
+  const hasClientId = !!(state.settings.googleClientId || '').trim();
+  $('driveModalBody').innerHTML = hasClientId
+    ? '<p class="drive-note">🔐 Akan terbuka jendela masuk Google. Izin yang diminta hanya <b style="color:var(--text)">drive.file</b> — aplikasi hanya bisa mengakses file yang dibuatnya sendiri di folder “Arsip Keluarga”, bukan seluruh Drive pribadi.</p>' +
+      '<button type="button" class="btn btn-primary block" onclick="connectGoogleReal()">🔐 Masuk dengan Google</button>'
+    : '<div class="field"><label>Email Google (simulasi demo)</label>' +
+      '<input id="driveEmailInput" type="email" placeholder="cth: popinuts@gmail.com"></div>' +
+      '<div class="drive-note" style="margin-top:0;margin-bottom:12px">Mode demo: belum ada Client ID Google, jadi koneksi ini hanya simulasi tampilan. Isi <b style="color:var(--text)">Google Client ID</b> di menu Atur untuk mengaktifkan login Google asli.</div>' +
+      '<button type="button" class="btn btn-primary block" onclick="connectDriveDemo()">☁️ Hubungkan (Demo)</button>';
+  openOverlay('driveOverlay');
+}
+function saveDriveAccount(m, data){
+  if(!state.driveAccounts) state.driveAccounts = {};
+  state.driveAccounts[m.id] = {
+    email: data.email || '', name: data.name || m.nama, picture: data.picture || '',
+    mode: data.mode || 'demo', connectedAt: isoOffset(0),
+  };
+  saveState();
+  renderAll();
+}
+function connectDriveDemo(){
+  const m = memberById(driveTargetId);
+  if(!m || !isDriveEligible(m)) return;
+  const email = ($('driveEmailInput') ? $('driveEmailInput').value : '').trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){ toast('⚠️ Isi email Google yang valid dulu ya.'); return; }
+  saveDriveAccount(m, { email:email, name:m.nama, mode:'demo' });
+  closeOverlay('driveOverlay');
+  updateDriveOwnerNote();
+  toast('☁️ (Demo) Google Drive ' + m.nama + ' terhubung: ' + email);
+}
+function loadGis(){
+  if(window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+  if(!gisPromise){
+    gisPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.onload = resolve;
+      s.onerror = () => { gisPromise = null; reject(new Error('gis load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  return gisPromise;
+}
+async function connectGoogleReal(){
+  const m = memberById(driveTargetId);
+  if(!m || !isDriveEligible(m)) return;
+  const clientId = effectiveClientId();
+  if(!clientId){ toast('⚠️ Client ID belum diisi di menu Atur.'); return; }
+  try{
+    await loadGis();
+    const tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: clientId,
+      scope: 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.metadata.readonly',
+      callback: async resp => {
+        if(!resp || resp.error){ toast('⚠️ Login Google dibatalkan/gagal.'); return; }
+        driveTokens[m.id] = resp.access_token; /* hanya di memori sesi ini */
+        let profile = { email:'', name:m.nama, picture:'' };
+        try{
+          const r = await fetch('https://www.googleapis.com/drive/v3/about?fields=user', { headers:{ Authorization:'Bearer ' + resp.access_token } });
+          const j = await r.json();
+          const u = (j && j.user) || {};
+          profile = { email:u.emailAddress || '', name:u.displayName || m.nama, picture:u.photoLink || '' };
+        }catch(e){}
+        saveDriveAccount(m, { email:profile.email, name:profile.name, picture:profile.picture, mode:'oauth' });
+        closeOverlay('driveOverlay');
+        updateDriveOwnerNote();
+        toast('☁️ Google Drive ' + m.nama + ' terhubung' + (profile.email ? ': ' + profile.email : ''));
+      },
+    });
+    tokenClient.requestAccessToken();
+  }catch(e){
+    toast('⚠️ Tidak bisa memuat layanan Google. Periksa koneksi internet / Client ID.');
+  }
+}
+function disconnectDrive(id){
+  const m = memberById(id);
+  if(!m) return;
+  const acc = driveAccount(id);
+  if(!confirm('Putuskan koneksi Google Drive ' + m.nama + (acc && acc.email ? ' (' + acc.email + ')' : '') + '? File yang sudah tersimpan di Drive tidak ikut terhapus.')) return;
+  if(state.driveAccounts) delete state.driveAccounts[id];
+  delete driveTokens[id];
+  saveState();
+  renderAll();
+  updateDriveOwnerNote();
+  toast('☁️ Google Drive ' + m.nama + ' diputuskan');
+}
+function updateDriveOwnerNote(){
+  const el = $('driveOwnerNote');
+  const sel = $('fPemilik');
+  if(!el || !sel) return;
+  const m = memberById(sel.value);
+  if(!m || !isDriveEligible(m)){ el.style.display = 'none'; el.textContent = ''; return; }
+  const acc = driveAccount(m.id);
+  el.style.display = '';
+  el.textContent = acc
+    ? '☁️ File dokumen ini akan disimpan ke Google Drive ' + m.nama + ' (' + (acc.email || acc.name) + ') ke folder “Arsip Keluarga”.'
+    : 'ℹ️ ' + m.nama + ' belum menghubungkan Google Drive — file baru saat ini hanya tersimpan lokal (demo). Hubungkan di menu Keluarga.';
+}
+function saveGoogleClientId(){
+  state.settings.googleClientId = ($('setGoogleClientId') ? $('setGoogleClientId').value : '').trim();
+  saveState();
+  toast(state.settings.googleClientId ? '✅ Client ID disimpan — koneksi Google asli aktif.' : 'ℹ️ Client ID dikosongkan — tombol Hubungkan kembali ke mode demo.');
+}
+
+/* ================= PENGATURAN / DATA ================= */
+function saveSettings(){
+  state.settings.appName = $('setAppName').value.trim() || 'Arsip Keluarga';
+  state.settings.subtitle = $('setSubtitle').value.trim() || 'Dokumen Keluarga · Google Drive';
+  saveState(); renderAll(); toast('✅ Profil arsip disimpan');
+}
+function exportData(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'arsip-keluarga-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('⬇ Cadangan diunduh');
+}
+function importData(ev){
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const p = JSON.parse(r.result);
+      if(!p || !Array.isArray(p.docs) || !Array.isArray(p.members)) throw new Error('format');
+      if(!confirm('Impor cadangan ini? Data saat ini akan diganti.')) return;
+      state = p;
+      saveState(); renderAll();
+      toast('✅ Data berhasil diimpor');
+    }catch(e){ toast('⚠️ File tidak valid — gunakan JSON hasil Export.'); }
+  };
+  r.readAsText(file);
+  ev.target.value = '';
+}
+function resetDemo(){
+  if(!confirm('Reset aplikasi ke awal yang kosong (semua anggota & dokumen dihapus)?')) return;
+  state = seedData(); filterCat = 'semua'; filterMember = 'semua'; searchQ = '';
+  $('searchInput').value = '';
+  saveState(); renderAll(); toast('↺ Aplikasi dikembalikan ke keadaan kosong');
+}
+function deleteAllDocs(){
+  if(!confirm('Hapus SEMUA dokumen dari arsip? Anggota keluarga tetap tersimpan.')) return;
+  state.docs = []; saveState(); renderAll(); toast('🗑 Semua dokumen dihapus');
+}
+
+/* ================= OVERLAY ================= */
+function openOverlay(id){ $(id).classList.add('open'); }
+function closeOverlay(id){ $(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(o => {
+  let downTarget = null, downX = 0, downY = 0;
+  o.addEventListener('pointerdown', e => {
+    downTarget = e.target; downX = e.clientX; downY = e.clientY;
+  });
+  o.addEventListener('pointerup', e => {
+    /* Tutup hanya bila klik murni di latar: tekan & lepas sama-sama di overlay
+       dan hampir tanpa gerakan. Drag seleksi teks dari dalam kotak yang
+       dilepas di luar tidak lagi menutup popup. */
+    const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+    if(downTarget === o && e.target === o && moved < 6) o.classList.remove('open');
+    downTarget = null;
+  });
+  o.addEventListener('pointercancel', () => { downTarget = null; });
+});
+
+/* ================= LOGIN / DAFTAR (gerbang) ================= */
+const GOOGLE_CLIENT_ID = ''; /* deployer: isi Client ID OAuth Google di sini bila ada */
+const SESSION_KEY = 'arsipKeluargaSessionV2';
+let memSession = null;
+let authGoogleProfile = null;
+function effectiveClientId(){ return (GOOGLE_CLIENT_ID || '').trim() || ((state.settings && state.settings.googleClientId) || '').trim(); }
+function getSession(){
+  if(memSession) return memSession;
+  try{ const r = localStorage.getItem(SESSION_KEY); if(r) memSession = JSON.parse(r); }catch(e){}
+  return memSession;
+}
+function setSession(u){
+  memSession = u || null;
+  try{ if(u) localStorage.setItem(SESSION_KEY, JSON.stringify(u)); else localStorage.removeItem(SESSION_KEY); }catch(e){}
+}
+function findUserByEmail(email){
+  const em = (email || '').trim().toLowerCase();
+  return (state.users || []).find(u => (u.email || '').toLowerCase() === em) || null;
+}
+function showGate(){ $('authGate').style.display = 'flex'; }
+function hideGate(){ $('authGate').style.display = 'none'; }
+function switchAuthTab(mode){
+  $('tabMasuk').classList.toggle('on', mode === 'masuk');
+  $('tabDaftar').classList.toggle('on', mode === 'daftar');
+  $('loginFormPane').style.display = mode === 'masuk' ? '' : 'none';
+  $('registerFormPane').style.display = mode === 'daftar' ? '' : 'none';
+}
+function onKepalaConfirmChange(){
+  const sel = document.querySelector('input[name=kepalaConfirm]:checked');
+  const v = sel ? sel.value : '';
+  $('registerBtn').disabled = v !== 'ya';
+  const note = $('kepalaNote');
+  note.className = 'kepala-note' + (v === 'ya' ? ' ok' : v === 'bukan' ? ' no' : '');
+  note.textContent = v === 'ya'
+    ? '✓ Terima kasih. Anda bisa melanjutkan pendaftaran sebagai kepala keluarga.'
+    : v === 'bukan'
+      ? '🔒 Pendaftaran akun hanya untuk kepala keluarga. Minta kepala keluarga yang mendaftarkan, atau masuk dengan akun yang sudah terdaftar.'
+      : 'Pilih "Ya" untuk mengaktifkan tombol Daftar. Akun hanya boleh dibuat oleh kepala keluarga.';
+}
+function startSessionForUser(user, provider){
+  setSession({ userId:user.id, nama:user.nama, email:user.email, peran:user.peran || '', provider:provider || user.provider || 'demo', loginAt:isoOffset(0) });
+  saveState(); hideGate(); renderAccountInfo();
+  toast('👋 Selamat datang, ' + user.nama);
+}
+function registerAccount(ev){
+  ev.preventDefault();
+  const nama = $('regNama').value.trim();
+  const email = $('regEmail').value.trim().toLowerCase();
+  const peran = $('regPeran').value;
+  const conf = document.querySelector('input[name=kepalaConfirm]:checked');
+  if(!nama || !email) return;
+  if(!conf || conf.value !== 'ya'){ toast('🔒 Hanya kepala keluarga yang bisa mendaftar.'); return; }
+  if(findUserByEmail(email)){
+    toast('ℹ️ Email sudah terdaftar. Silakan Masuk.');
+    $('loginEmail').value = email;
+    switchAuthTab('masuk');
+    return;
+  }
+  const fromGoogle = !!(authGoogleProfile && (authGoogleProfile.email || '').toLowerCase() === email);
+  const user = { id:uid('u'), nama, email, peran, kepalaKeluarga:true, provider:fromGoogle ? 'google' : 'demo', createdAt:isoOffset(0) };
+  if(!Array.isArray(state.users)) state.users = [];
+  state.users.push(user);
+  const alreadyMember = state.members.some(m => (m.nama || '').trim().toLowerCase() === nama.toLowerCase());
+  if(!alreadyMember) state.members.push({ id:uid('m'), nama, peran, foto:fromGoogle ? (authGoogleProfile.picture || '') : '' });
+  renderAll();
+  startSessionForUser(user, user.provider);
+  toast('✅ Pendaftaran berhasil — Anda terdaftar sebagai kepala keluarga.');
+}
+function loginManual(ev){
+  ev.preventDefault();
+  const email = $('loginEmail').value.trim();
+  const user = findUserByEmail(email);
+  if(!user){
+    toast('⚠️ Email belum terdaftar. Silakan Daftar dulu sebagai kepala keluarga.');
+    $('regEmail').value = email;
+    switchAuthTab('daftar');
+    return;
+  }
+  renderAll();
+  startSessionForUser(user, user.provider);
+}
+function handleGoogleProfile(profile){
+  const email = (profile.email || '').trim().toLowerCase();
+  if(!email){ toast('⚠️ Profil Google tidak memuat email.'); return; }
+  const user = findUserByEmail(email);
+  if(user){ renderAll(); startSessionForUser(user, 'google'); return; }
+  authGoogleProfile = { email, name:profile.name || '', picture:profile.picture || '' };
+  $('regNama').value = profile.name || '';
+  $('regEmail').value = email;
+  switchAuthTab('daftar');
+  toast('ℹ️ Akun Google ' + email + ' belum terdaftar. Lengkapi pendaftaran & konfirmasi kepala keluarga.');
+}
+function demoGoogleAuth(){
+  const email = ($('googleEmailInput') ? $('googleEmailInput').value : '').trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){ toast('⚠️ Isi email Google dulu ya (mode demo).'); return; }
+  handleGoogleProfile({ email, name:email.split('@')[0], picture:'' });
+}
+function decodeJwtPayload(token){
+  const part = (token || '').split('.')[1] || '';
+  const b64 = part.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+  return JSON.parse(atob(padded));
+}
+function initGoogleSignIn(){
+  const box = $('googleBtnWrap'), demo = $('googleDemoWrap');
+  if(!box || !demo) return;
+  if(!effectiveClientId()){ box.style.display = 'none'; demo.style.display = ''; return; }
+  demo.style.display = 'none';
+  box.style.display = '';
+  loadGis().then(() => {
+    google.accounts.id.initialize({
+      client_id: effectiveClientId(),
+      callback: resp => {
+        try{
+          const p = decodeJwtPayload(resp.credential);
+          handleGoogleProfile({ email:p.email || '', name:p.name || '', picture:p.picture || '' });
+        }catch(e){ toast('⚠️ Gagal membaca profil Google.'); }
+      },
+    });
+    box.innerHTML = '';
+    google.accounts.id.renderButton(box, { theme:'outline', size:'large', width:300, text:'signin_with' });
+  }).catch(() => {
+    box.innerHTML = '<p style="font-size:12.5px;color:var(--yellow);text-align:center;line-height:1.6">Gagal memuat tombol Google. Periksa Client ID / koneksi internet.</p>';
+  });
+}
+function renderAccountInfo(){
+  const info = $('accountInfo'), btn = $('logoutBtn');
+  if(!info) return;
+  const s = getSession();
+  if(s){
+    info.innerHTML = '<div class="drive-info"><span class="n">' + esc(s.nama) + '</span> <span class="s" style="display:inline">· ' + esc(s.peran || '') + '</span>' +
+      '<div class="s">📧 ' + esc(s.email) + '<br>Masuk via ' + (s.provider === 'google' ? 'Google' : 'demo') + ' · ' + fmtDate(s.loginAt) + '</div></div>';
+    if(btn) btn.style.display = '';
+  }else{
+    info.innerHTML = '<p style="font-size:13px;color:var(--muted);line-height:1.6">Belum masuk. Masuk atau daftar sebagai kepala keluarga lewat gerbang login.</p>';
+    if(btn) btn.style.display = 'none';
+  }
+}
+function logout(){
+  if(getSession() && !confirm('Keluar dari Arsip Keluarga?')) return;
+  setSession(null);
+  showGate();
+  switchAuthTab('masuk');
+  renderAccountInfo();
+  toast('👋 Anda telah keluar.');
+}
+
+/* ================= INIT ================= */
+saveState();
+renderAll();
+initGoogleSignIn();
+renderAccountInfo();
+if(!getSession()) showGate();
+</script>
+</body>
+</html>

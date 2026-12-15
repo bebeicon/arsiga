@@ -1,0 +1,14 @@
+{
+  "name": "Arsip Keluarga",
+  "short_name": "Arsip Keluarga",
+  "description": "Rapikan dokumen administrasi keluarga: KTP, KK, Akta, Ijazah, Paspor, Sertifikat.",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#140f24",
+  "theme_color": "#17102a",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
