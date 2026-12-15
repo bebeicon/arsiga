@@ -551,7 +551,7 @@
     </div>
     <div class="count-label" id="docCountLabel"></div>
     <div id="docList"></div>
-    <button class="btn btn-primary block" onclick="openDocForm()">＋ Tambah Dokumen Baru</button>
+    <button class="btn btn-primary block" onclick="openDocForm(null, filterCat === 'semua' ? '' : filterCat)">＋ Tambah Dokumen Baru</button>
   </section>
 
   <!-- ===== KELUARGA ===== -->
@@ -1159,7 +1159,7 @@ function onCategoryFormChange(){
   renderExtraFields(catId, baseExtra);
 }
 
-function openDocForm(docId){
+function openDocForm(docId, presetCategory){
   editingId = docId || null;
   pendingFile = { name:'', data:'' };
   $('docFormTitle').textContent = editingId ? 'Edit Dokumen' : 'Tambah Dokumen';
@@ -1183,7 +1183,10 @@ function openDocForm(docId){
   }else{
     $('docForm').reset();
     $('fHalaman').value = 1;
-    $('fKategori').value = CATS[0].id;
+    /* Kategori awal: dari filter tab Dokumen yang sedang aktif bila ada */
+    const preset = presetCategory
+      || (document.getElementById('view-dokumen').classList.contains('active') && filterCat && filterCat !== 'semua' ? filterCat : '');
+    $('fKategori').value = (preset && CATS.some(c => c.id === preset)) ? preset : CATS[0].id;
     if(filterMember && filterMember !== 'semua') $('fPemilik').value = filterMember;
     $('fileLabel').innerHTML = '📎 <b>Klik untuk memilih file</b><br>JPG / PNG / PDF hasil pindai dari HP';
   }
