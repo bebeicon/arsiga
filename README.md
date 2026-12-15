@@ -8,12 +8,12 @@
 
 Dari KTP sampai STNK, semua dokumen penting keluarga tercatat rapi di satu tempat dan tidak ada yang terlewat masa berlakunya.
 
-[![Versi Terbaru](https://img.shields.io/github/v/release/bebeicon/arsipkeluarga?style=for-the-badge&color=8b5cf6)](https://github.com/bebeicon/arsipkeluarga/releases/latest)
-[![Android APK](https://img.shields.io/badge/Android-APK%20Release-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/bebeicon/arsipkeluarga/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Web%20%2B%20Android-2b3440?style=for-the-badge)](https://bebeicon.github.io/arsipkeluarga/)
+[![Versi Terbaru](https://img.shields.io/github/v/release/bebeicon/arsiga?style=for-the-badge&color=8b5cf6)](https://github.com/bebeicon/arsiga/releases/latest)
+[![Android APK](https://img.shields.io/badge/Android-APK%20Release-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/bebeicon/arsiga/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%2B%20Android-2b3440?style=for-the-badge)](https://bebeicon.github.io/arsiga/)
 
-**[🚀 Coba Web App](https://bebeicon.github.io/arsipkeluarga/)** ·
-**[📱 Unduh APK Android](https://github.com/bebeicon/arsipkeluarga/releases/latest)** ·
+**[🚀 Coba Web App](https://bebeicon.github.io/arsiga/)** ·
+**[📱 Unduh APK Android](https://github.com/bebeicon/arsiga/releases/latest)** ·
 **[📖 Panduan Pengguna](docs/PANDUAN-PENGGUNA.md)**
 
 </div>
@@ -50,6 +50,12 @@ Dokumen keluarga tersebar di mana-mana — KTP di dompet, KK di map, ijazah di l
 
 ![Form tambah dokumen](docs/screenshots/04-form-tambah-dokumen.png)
 
+### 📱 Tampilan Mobile — Google Pixel
+
+<p align="center"><img src="docs/screenshots/08-pixel-beranda.png" alt="Arsiga di Google Pixel (412×915)" width="300"></p>
+
+<p align="center"><i>Beranda mobile di layar Pixel 412×915: kartu statistik di bawah header, kategori berikon besar, navigasi bawah dengan tombol ＋ di tengah.</i></p>
+
 > Screenshot memakai nama keluarga Popinuts, Macha, Kikik & Kokik sebagai contoh tampilan — aplikasi aslinya mulai dari kosong. Screenshot lainnya (daftar, halaman keluarga, detail dokumen) ada di folder [`docs/screenshots/`](docs/screenshots/).
 
 Latar aplikasi memakai corak **garis motif diagonal yang sangat tipis** (terinspirasi anyaman/kawung) — cukup terasa sebagai tekstur Indonesia, tetapi sengaja dibuat redup agar tidak menonjol dan tetap nyaman di mata.
@@ -67,7 +73,7 @@ Panduan lengkap per kolom formulir, pengelolaan dokumen, koneksi Google Drive, d
 | Cara | Untuk siapa | Kelebihan |
 |---|---|---|
 | **Web App (Apps Script)** | Pemakaian bersama keluarga | Satu URL dibuka dari browser/perangkat apa pun; data tersimpan di Google Drive pemilik proyek |
-| **Alamat pendek GitHub Pages** | Tautan yang mudah dibagikan | Cukup alamat `username.github.io/arsipkeluarga/` — langsung diarahkan ke Web App |
+| **Alamat pendek GitHub Pages** | Tautan yang mudah dibagikan | Cukup alamat `username.github.io/arsiga/` — langsung diarahkan ke Web App |
 | **APK Android** | Pemakaian harian di HP | Ikon sendiri di layar utama, tombol Back menyusuri halaman, unduhan masuk ke folder Download |
 | **File statis `index.html`** | Coba cepat / offline | Langsung dibuka di browser, data tersimpan lokal di perangkat itu |
 
@@ -103,6 +109,6 @@ Panduan lengkap per kolom formulir, pengelolaan dokumen, koneksi Google Drive, d
 
 **Arsip Keluarga** — dibuat untuk merapikan dokumen keluarga Indonesia 🇮🇩
 
-[🚀 Coba Web App](https://bebeicon.github.io/arsipkeluarga/) · [📱 Unduh APK](https://github.com/bebeicon/arsipkeluarga/releases/latest) · [📖 Panduan](docs/PANDUAN-PENGGUNA.md)
+[🚀 Coba Web App](https://bebeicon.github.io/arsiga/) · [📱 Unduh APK](https://github.com/bebeicon/arsiga/releases/latest) · [📖 Panduan](docs/PANDUAN-PENGGUNA.md)
 
 </div>

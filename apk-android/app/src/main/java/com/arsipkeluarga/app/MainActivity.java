@@ -30,13 +30,13 @@ import java.io.OutputStream;
 
 /**
  * Arsip Keluarga — pembungkus WebView untuk web app
- * https://bebeicon.github.io/arsipkeluarga/
+ * https://bebeicon.github.io/arsiga/
  * yang mengalihkan ke Google Apps Script.
  * Ganti APP_URL bila alamat web berubah.
  */
 public class MainActivity extends Activity {
 
-    private static final String APP_URL = "https://bebeicon.github.io/arsipkeluarga/";
+    private static final String APP_URL = "https://bebeicon.github.io/arsiga/";
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
     private WebView webView;

@@ -11,9 +11,9 @@ Solusinya: taruh satu file kecil `arsipkeluarga.html` ini di hosting statis
 apa pun, sehingga alamatnya menjadi pendek sesuai pilihanmu, misalnya:
 
 ```
-https://domainkamu.com/arsipkeluarga
-https://username.github.io/arsipkeluarga   (GitHub Pages: file di root repo / folder)
-https://proyekkamu.netlify.app/arsipkeluarga.html
+https://domainkamu.com/arsiga
+https://username.github.io/arsiga   (GitHub Pages: file di root repo / folder)
+https://proyekkamu.netlify.app/arsiga.html
 ```
 
 ## Cara pakai
@@ -24,11 +24,11 @@ https://proyekkamu.netlify.app/arsipkeluarga.html
    dengan URL `/exec` tersebut.
 3. Upload file ini ke hosting statis pilihanmu, sesuaikan jalurnya:
    - **GitHub Pages**: commit file ini ke root repo (atau folder
-     `arsipkeluarga/index.html`) → akses di `https://<user>.github.io/<repo>/arsipkeluarga`.
+     `arsipkeluarga/index.html`) → akses di `https://<user>.github.io/<repo>/arsiga`.
    - **Netlify / Vercel / Cloudflare Pages**: upload file ini apa adanya →
-     akses di `<domain>/arsipkeluarga.html`.
+     akses di `<domain>/arsiga.html`.
    - **Hosting/domain sendiri** (cPanel dll): upload ke folder web root →
-     `<domain>/arsipkeluarga.html`.
+     `<domain>/arsiga.html`.
 4. Pengunjung membuka alamat pendek itu → otomatis dialihkan ke URL
    Apps Script (query string & hash ikut diteruskan).
 

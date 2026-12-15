@@ -17,7 +17,7 @@ Aplikasi bisa dipakai lewat:
 - **Browser biasa** — cukup buka `index.html` (data tersimpan di browser itu).
 - **Google Apps Script** — satu URL web dari Google, data tersimpan di Drive
   pemiliknya dan bisa dibuka dari browser/perangkat mana pun.
-- **URL pendek GitHub Pages** — misalnya `username.github.io/arsipkeluarga/`
+- **URL pendek GitHub Pages** — misalnya `username.github.io/arsiga/`
   yang mengarahkan ke Apps Script di atas.
 - **APK Android** — aplikasi pembungkus berikon lilac (lihat `apk-android/`).
 

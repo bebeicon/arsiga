@@ -1,7 +1,7 @@
 # 📱 Arsip Keluarga — APK Android
 
 Aplikasi Android pembungkus WebView untuk web app yang sudah live di
-**https://bebeicon.github.io/arsipkeluarga/** (redirector GitHub Pages →
+**https://bebeicon.github.io/arsiga/** (redirector GitHub Pages →
 Google Apps Script). Ikon lilac di launcher, tombol Back mengikuti riwayat
 halaman web, pemilih file untuk upload foto/dokumen, dan unduhan tersimpan
 ke folder **Download** HP.
@@ -20,7 +20,7 @@ debug key, langsung bisa dipasang di HP Android (min. Android 7 / API 24).
    **Settings/Allow** → aktifkan *Allow from this source* untuk aplikasi
    File Manager (atau browser) yang kamu pakai membuka file.
 4. Ketuk **Install**, lalu **Open**. Aplikasi akan membuka
-   `bebeicon.github.io/arsipkeluarga` dan langsung diarahkan ke
+   `bebeicon.github.io/arsiga` dan langsung diarahkan ke
    Google Apps Script (halaman login).
 5. Ikon **Arsip Keluarga** lilac muncul di launcher seperti aplikasi biasa.
 
