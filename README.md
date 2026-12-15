@@ -52,6 +52,20 @@ Dokumen keluarga tersebar di mana-mana — KTP di dompet, KK di map, ijazah di l
 
 > Screenshot memakai nama keluarga Popinuts, Macha, Kikik & Kokik sebagai contoh tampilan — aplikasi aslinya mulai dari kosong. Screenshot lainnya (daftar, halaman keluarga, detail dokumen) ada di folder [`docs/screenshots/`](docs/screenshots/).
 
+### 🔤 Pilihan font — contoh langsung
+
+Aplikasi memakai **Plus Jakarta Sans** (rekomendasi #1 — font karya anak bangsa untuk konteks Indonesia: bersih, modern, dan nyaman dibaca di layar kecil). Dua alternatif yang dipertimbangkan, ditampilkan dengan teks yang sama persis:
+
+![Contoh 3 font: Plus Jakarta Sans, Inter, Manrope](docs/screenshots/07-contoh-font.png)
+
+| # | Font | Karakter | Catatan |
+|---|---|---|---|
+| 1 | **Plus Jakarta Sans** ✅ dipakai | Hangat, modern, khas Indonesia | Pilihan utama aplikasi |
+| 2 | Inter | Sangat bersih & netral (standar UI global) | Alternatif bila ingin kesan paling minimalis |
+| 3 | Manrope | Geometris, ramah, elegan | Alternatif bila ingin kesan lebih bulat/modern |
+
+Latar aplikasi memakai corak **garis motif diagonal yang sangat tipis** (terinspirasi anyaman/kawung) — cukup terasa sebagai tekstur Indonesia, tetapi sengaja dibuat redup agar tidak menonjol dan tetap nyaman di mata.
+
 ## 🚀 Mulai dalam 3 langkah
 
 1. **Daftar sebagai kepala keluarga** — di gerbang login, tab *Daftar*: isi nama, email, peran, jawab **Ya** pada konfirmasi kepala keluarga. Namamu otomatis menjadi anggota pertama.
